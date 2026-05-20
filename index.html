@@ -1,0 +1,2513 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>﷽ نور الإيمان — برنامج إسلامي شامل (صدقة جارية)</title>
+<meta name="description" content="برنامج إسلامي متكامل: المصحف التفاعلي، أذكار الصباح والمساء والنوم، التسبيح المئوي، ودليل التجويد الشامل بصوت الشيخ أيمن سويد.">
+<meta name="keywords" content="القرآن الكريم, أذكار, تسبيح, تجويد, صدقة جارية, إسلامي">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Cairo:wght@300;400;600;700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕌</text></svg>">
+<style>
+:root{
+  --gold:#C9A84C; --gold-dark:#8B6914; --gold-light:#E8C76A;
+  --green:#2D5A27; --green-light:#3D7A35; --green-soft:#e8f5e9;
+  --bg:#FDF6E3; --bg-deep:#F5EFDC; --card:#FFFEF7;
+  --text:#1A1208; --text-soft:#5a4a2a; --muted:#9a8a6a;
+  --border:#D4B483; --shadow:rgba(26,18,8,.12);
+  --header-grad:linear-gradient(135deg,#1e3a2e 0%,#2D5A27 45%,#3D7A35 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:'Cairo','Tajawal',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  direction:rtl;
+  line-height:1.7;
+  min-height:100vh;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(201,168,76,.05) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(45,90,39,.06) 0%, transparent 40%);
+}
+
+/* ===== HEADER ===== */
+.app-header{
+  background:var(--header-grad);
+  color:#fff;
+  padding:1.8rem 1rem 1.5rem;
+  text-align:center;
+  position:relative;
+  overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,0,0,.15);
+}
+.app-header::before, .app-header::after{
+  content:'ﷲ';
+  position:absolute; top:50%; transform:translateY(-50%);
+  font-family:'Amiri Quran',serif; font-size:140px; opacity:.07; pointer-events:none;
+}
+.app-header::before{right:5%}
+.app-header::after{left:5%}
+.bismillah{
+  font-family:'Amiri Quran',serif;
+  font-size:2.2rem;
+  color:var(--gold-light);
+  margin-bottom:.4rem;
+  text-shadow:0 2px 8px rgba(0,0,0,.3);
+}
+.app-title{
+  font-family:'Amiri',serif;
+  font-size:2.1rem;
+  font-weight:700;
+  margin-bottom:.3rem;
+  letter-spacing:.5px;
+}
+.app-subtitle{
+  font-size:1rem;
+  opacity:.92;
+  font-weight:400;
+}
+.sadaqa-badge{
+  display:inline-flex; align-items:center; gap:.5rem;
+  background:rgba(255,255,255,.15);
+  border:1.5px solid var(--gold-light);
+  border-radius:25px;
+  padding:.4rem 1.1rem;
+  margin-top:.8rem;
+  font-size:.85rem;
+  font-weight:600;
+  backdrop-filter:blur(8px);
+}
+
+/* ===== NAVIGATION ===== */
+.main-nav{
+  background:var(--card);
+  border-bottom:2px solid var(--border);
+  padding:.8rem 1rem;
+  position:sticky; top:0;
+  z-index:100;
+  box-shadow:0 2px 10px var(--shadow);
+}
+.nav-inner{
+  max-width:1200px; margin:0 auto;
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem;
+}
+.nav-btn{
+  font-family:'Cairo',sans-serif;
+  font-size:.92rem; font-weight:600;
+  padding:.55rem 1.25rem;
+  background:transparent;
+  border:2px solid var(--border);
+  color:var(--text);
+  border-radius:30px;
+  cursor:pointer;
+  transition:all .25s ease;
+  display:inline-flex; align-items:center; gap:.4rem;
+  white-space:nowrap;
+}
+.nav-btn:hover{
+  border-color:var(--gold);
+  background:#fdf3d8;
+  transform:translateY(-2px);
+  box-shadow:0 4px 12px var(--shadow);
+}
+.nav-btn.active{
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  color:#fff;
+  border-color:var(--green);
+  box-shadow:0 4px 14px rgba(45,90,39,.35);
+}
+.nav-btn .icon{font-size:1.1rem}
+
+/* ===== MAIN CONTAINER ===== */
+.main{
+  max-width:1200px;
+  margin:0 auto;
+  padding:1.5rem 1rem 3rem;
+}
+.page{display:none; animation:fadeIn .4s ease}
+.page.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+.section-title{
+  font-family:'Amiri',serif;
+  font-size:1.9rem;
+  color:var(--green);
+  text-align:center;
+  margin-bottom:.4rem;
+}
+.section-subtitle{
+  text-align:center;
+  color:var(--text-soft);
+  font-size:1rem;
+  margin-bottom:1.5rem;
+}
+.divider{
+  width:120px; height:3px;
+  margin:0 auto 1.8rem;
+  background:linear-gradient(to left,transparent,var(--gold),transparent);
+  border-radius:2px;
+}
+
+/* ===== HOME PAGE ===== */
+.welcome-card{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:16px;
+  padding:2rem 1.5rem;
+  margin-bottom:1.5rem;
+  text-align:center;
+  box-shadow:0 4px 18px var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.welcome-card::before{
+  content:'﷽';
+  position:absolute; top:-30px; left:50%; transform:translateX(-50%);
+  font-family:'Amiri Quran',serif; font-size:200px;
+  color:var(--gold); opacity:.05;
+}
+.welcome-card h2{
+  font-family:'Amiri',serif;
+  font-size:1.6rem;
+  color:var(--green);
+  margin-bottom:1rem;
+  position:relative; z-index:1;
+}
+.welcome-text{
+  font-size:1.05rem;
+  color:var(--text-soft);
+  line-height:2;
+  max-width:780px;
+  margin:0 auto;
+  position:relative; z-index:1;
+}
+.welcome-text .ayah{
+  font-family:'Amiri Quran',serif;
+  color:var(--green);
+  font-size:1.2rem;
+  font-weight:700;
+  display:block;
+  margin:.6rem 0;
+}
+
+.feature-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:1.2rem;
+  margin-top:2rem;
+}
+.feature-card{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:1.5rem 1.2rem;
+  text-align:center;
+  cursor:pointer;
+  transition:all .3s ease;
+  box-shadow:0 3px 12px var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.feature-card::before{
+  content:'';
+  position:absolute; top:0; right:0;
+  width:5px; height:100%;
+  background:var(--gold);
+  transition:width .3s;
+}
+.feature-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 10px 28px var(--shadow);
+  border-color:var(--gold);
+}
+.feature-card:hover::before{ width:100% }
+.feature-card:hover *{ position:relative; z-index:1 }
+.feature-icon{
+  font-size:2.6rem;
+  margin-bottom:.6rem;
+  display:block;
+}
+.feature-name{
+  font-family:'Amiri',serif;
+  font-size:1.25rem;
+  font-weight:700;
+  color:var(--green);
+  margin-bottom:.4rem;
+}
+.feature-desc{
+  font-size:.88rem;
+  color:var(--text-soft);
+  line-height:1.6;
+}
+
+.info-banner{
+  background:linear-gradient(135deg,#f5efe0,#fdf6e3);
+  border:1.5px solid var(--gold);
+  border-right:5px solid var(--gold);
+  border-radius:12px;
+  padding:1.1rem 1.3rem;
+  margin-top:1.8rem;
+  font-size:.95rem;
+  color:var(--text-soft);
+}
+.info-banner strong{color:var(--green-light)}
+
+/* ===== ADHKAR PAGE ===== */
+.adhkar-tabs{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem;
+  margin-bottom:1.5rem;
+}
+.adhkar-tab{
+  font-family:'Cairo',sans-serif;
+  font-size:.9rem; font-weight:600;
+  padding:.55rem 1.3rem;
+  background:var(--card);
+  border:2px solid var(--border);
+  color:var(--text);
+  border-radius:24px;
+  cursor:pointer;
+  transition:all .25s;
+}
+.adhkar-tab:hover{ border-color:var(--gold) }
+.adhkar-tab.active{
+  background:linear-gradient(135deg,var(--gold-dark),var(--gold));
+  color:#fff;
+  border-color:var(--gold-dark);
+  box-shadow:0 4px 12px rgba(139,105,20,.3);
+}
+
+.dhikr-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(310px,1fr));
+  gap:1.2rem;
+}
+.dhikr-card{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  padding:1.3rem;
+  cursor:pointer;
+  transition:all .3s ease;
+  box-shadow:0 3px 12px var(--shadow);
+  position:relative;
+  overflow:hidden;
+}
+.dhikr-card::after{
+  content:'';
+  position:absolute; top:0; right:0;
+  width:4px; height:100%;
+  background:var(--gold);
+  transition:background .3s;
+}
+.dhikr-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 22px var(--shadow);
+}
+.dhikr-card.completed{
+  border-color:var(--green);
+  background:linear-gradient(135deg,var(--green-soft),var(--card));
+}
+.dhikr-card.completed::after{ background:var(--green) }
+
+.dhikr-text{
+  font-family:'Amiri Quran','Amiri',serif;
+  font-size:1.18rem;
+  line-height:2.1;
+  color:var(--text);
+  margin-bottom:1rem;
+  text-align:center;
+  -webkit-user-select:text; user-select:text;
+}
+.dhikr-meta{
+  border-top:1px dashed var(--border);
+  padding-top:.8rem;
+  margin-top:.6rem;
+}
+.dhikr-source{
+  font-size:.82rem;
+  color:var(--muted);
+  font-style:italic;
+  text-align:center;
+  margin-bottom:.35rem;
+}
+.dhikr-benefit{
+  font-size:.85rem;
+  color:var(--green-light);
+  text-align:center;
+  margin-bottom:.6rem;
+  line-height:1.6;
+}
+.counter-badge{
+  display:inline-block;
+  background:#f0e8cc;
+  color:var(--text);
+  padding:.45rem 1.4rem;
+  border-radius:24px;
+  font-weight:700;
+  font-size:1rem;
+  margin:.4rem auto 0;
+  display:block;
+  width:fit-content;
+  transition:all .3s;
+}
+.counter-badge.done{
+  background:var(--green);
+  color:#fff;
+  box-shadow:0 4px 12px rgba(45,90,39,.35);
+}
+
+.reset-bar{
+  text-align:center;
+  margin-top:2rem;
+}
+.btn-reset{
+  font-family:'Cairo',sans-serif;
+  font-size:.95rem; font-weight:600;
+  padding:.7rem 1.8rem;
+  background:var(--card);
+  border:2px solid var(--border);
+  color:var(--text);
+  border-radius:30px;
+  cursor:pointer;
+  transition:all .25s;
+  display:inline-flex; align-items:center; gap:.5rem;
+  box-shadow:0 3px 10px var(--shadow);
+}
+.btn-reset:hover{
+  background:var(--green);
+  color:#fff;
+  border-color:var(--green);
+}
+
+/* ===== TASBEEH (100x) PAGE ===== */
+.tasbeeh-wrap{
+  max-width:680px;
+  margin:0 auto;
+}
+.tasbeeh-card{
+  background:var(--card);
+  border:2px solid var(--gold);
+  border-radius:18px;
+  padding:2rem 1.5rem;
+  text-align:center;
+  box-shadow:0 6px 24px var(--shadow);
+}
+.tasbeeh-selector{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:.5rem;
+  margin-bottom:1.4rem;
+}
+.tasbeeh-opt{
+  font-family:'Cairo',sans-serif;
+  font-size:.85rem; font-weight:600;
+  padding:.45rem 1rem;
+  background:var(--card);
+  border:1.5px solid var(--border);
+  color:var(--text);
+  border-radius:20px;
+  cursor:pointer;
+  transition:all .2s;
+}
+.tasbeeh-opt:hover{ border-color:var(--gold) }
+.tasbeeh-opt.active{
+  background:var(--green);
+  color:#fff;
+  border-color:var(--green);
+}
+.tasbeeh-text{
+  font-family:'Amiri Quran',serif;
+  font-size:1.7rem;
+  color:var(--green);
+  line-height:2.2;
+  margin:1.5rem 0;
+  min-height:90px;
+  display:flex; align-items:center; justify-content:center;
+  padding:1rem;
+  background:#f5efe0;
+  border-radius:14px;
+  border:1px dashed var(--gold);
+}
+.tasbeeh-count{
+  font-family:'Amiri',serif;
+  font-size:5rem;
+  font-weight:700;
+  color:var(--green);
+  margin:.5rem 0;
+  text-shadow:0 2px 4px rgba(0,0,0,.08);
+  line-height:1;
+}
+.tasbeeh-target{
+  color:var(--muted);
+  font-size:1rem;
+  margin-bottom:1rem;
+}
+.tasbeeh-progress{
+  height:10px;
+  background:#e8e0cc;
+  border-radius:20px;
+  overflow:hidden;
+  margin:1rem 0 1.5rem;
+}
+.tasbeeh-progress-bar{
+  height:100%;
+  background:linear-gradient(90deg,var(--gold),var(--green));
+  border-radius:20px;
+  transition:width .4s ease;
+  width:0%;
+}
+.btn-tasbeeh{
+  font-family:'Cairo',sans-serif;
+  font-size:1.15rem; font-weight:700;
+  padding:1rem 3rem;
+  background:linear-gradient(135deg,var(--green),var(--green-light));
+  color:#fff;
+  border:none;
+  border-radius:50px;
+  cursor:pointer;
+  transition:all .2s;
+  box-shadow:0 6px 18px rgba(45,90,39,.35);
+  min-width:200px;
+}
+.btn-tasbeeh:hover{ transform:translateY(-2px); box-shadow:0 9px 24px rgba(45,90,39,.45); }
+.btn-tasbeeh:active{ transform:scale(.97) }
+.btn-tasbeeh:disabled{
+  background:#bdb5a8; cursor:not-allowed;
+  box-shadow:none;
+}
+.btn-reset-tasbeeh{
+  background:transparent;
+  color:var(--text-soft);
+  border:1.5px solid var(--border);
+  padding:.5rem 1.3rem;
+  border-radius:25px;
+  font-family:'Cairo',sans-serif;
+  font-size:.85rem; font-weight:600;
+  cursor:pointer;
+  margin-right:.6rem;
+  transition:all .2s;
+}
+.btn-reset-tasbeeh:hover{ border-color:var(--gold); background:#fdf3d8 }
+
+.hadith-list{
+  margin-top:2rem;
+  display:grid;
+  gap:.9rem;
+}
+.hadith-item{
+  background:#f5efe0;
+  border-right:4px solid var(--gold);
+  border-radius:10px;
+  padding:1rem 1.2rem;
+  font-size:.92rem;
+  line-height:1.8;
+  color:var(--text-soft);
+}
+.hadith-item strong{ color:var(--green); display:block; margin-bottom:.3rem; font-size:1rem; font-family:'Amiri',serif }
+.hadith-item em{ color:var(--gold-dark) }
+
+/* ===== IFRAME PAGES (Quran, Tajweed) ===== */
+.iframe-page{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:14px;
+  overflow:hidden;
+  box-shadow:0 4px 18px var(--shadow);
+  height:calc(100vh - 200px);
+  min-height:600px;
+}
+.iframe-page iframe{
+  width:100%; height:100%; border:none; display:block;
+}
+.iframe-hint{
+  text-align:center;
+  color:var(--text-soft);
+  font-size:.88rem;
+  margin-bottom:.8rem;
+  padding:.6rem 1rem;
+  background:#fff3d8;
+  border:1px solid var(--gold);
+  border-radius:8px;
+}
+
+/* ===== FOOTER ===== */
+.app-footer{
+  background:linear-gradient(135deg,#1e3a2e,#0f1f17);
+  color:#e8d8b0;
+  text-align:center;
+  padding:1.8rem 1rem;
+  margin-top:2rem;
+}
+.app-footer .dua{
+  font-family:'Amiri Quran',serif;
+  font-size:1.2rem;
+  color:var(--gold-light);
+  margin-bottom:.6rem;
+}
+.app-footer p{ font-size:.88rem; opacity:.85; margin:.2rem 0 }
+.app-footer .credits{ font-size:.75rem; opacity:.6; margin-top:.6rem; }
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .bismillah{font-size:1.7rem}
+  .app-title{font-size:1.5rem}
+  .app-subtitle{font-size:.9rem}
+  .nav-btn{font-size:.82rem; padding:.45rem .9rem}
+  .section-title{font-size:1.5rem}
+  .dhikr-text{font-size:1.05rem; line-height:1.95}
+  .tasbeeh-count{font-size:3.6rem}
+  .tasbeeh-text{font-size:1.3rem; min-height:70px}
+  .btn-tasbeeh{font-size:1rem; padding:.85rem 2rem; min-width:auto}
+  .iframe-page{height:calc(100vh - 170px); min-height:500px}
+}
+
+/* Print friendly */
+@media print{
+  .main-nav, .app-footer, .iframe-page, .btn-tasbeeh, .btn-reset, .adhkar-tabs{display:none}
+  .page{display:block !important}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- ============ HEADER ============ -->
+<header class="app-header">
+  <div class="bismillah">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1 class="app-title">نور الإيمان</h1>
+  <div class="app-subtitle">برنامج إسلامي شامل — قرآن، أذكار، تسبيح، وتجويد</div>
+  <div class="sadaqa-badge">📿 صدقة جارية — اللهم اجعله في ميزان حسنات من شارك في نشره</div>
+</header>
+
+<!-- ============ NAVIGATION ============ -->
+<nav class="main-nav" role="navigation" aria-label="القائمة الرئيسية">
+  <div class="nav-inner">
+    <button class="nav-btn active" data-page="home"><span class="icon">🏠</span>الرئيسية</button>
+    <button class="nav-btn" data-page="quran"><span class="icon">📖</span>المصحف الشريف</button>
+    <button class="nav-btn" data-page="adhkar"><span class="icon">📿</span>الأذكار</button>
+    <button class="nav-btn" data-page="tasbeeh"><span class="icon">🌟</span>التسبيح المئوي</button>
+    <button class="nav-btn" data-page="tajweed"><span class="icon">🎙️</span>دليل التجويد</button>
+  </div>
+</nav>
+
+<main class="main">
+
+  <!-- ============ HOME ============ -->
+  <section id="page-home" class="page active">
+    <div class="welcome-card">
+      <h2>أهلاً بك في نور الإيمان</h2>
+      <div class="welcome-text">
+        قال تعالى:
+        <span class="ayah">﴿ إِنَّ هَٰذَا الْقُرْآنَ يَهْدِي لِلَّتِي هِيَ أَقْوَمُ ﴾</span>
+        [الإسراء: 9]
+        <br><br>
+        هذا برنامج إسلامي متكامل يجمع لك في مكان واحد: <strong>القرآن الكريم</strong> بصوت أشهر القراء،
+        و<strong>أذكار</strong> الصباح والمساء والنوم كاملةً من السنة الصحيحة،
+        و<strong>عدّاد التسبيح المئوي</strong>،
+        ودليلاً تفاعلياً شاملاً لتعلم <strong>أحكام التجويد</strong> بشرح فضيلة الشيخ أيمن سويد حفظه الله.
+      </div>
+    </div>
+
+    <h3 class="section-title">أقسام البرنامج</h3>
+    <div class="divider"></div>
+
+    <div class="feature-grid">
+      <div class="feature-card" onclick="goTo('quran')">
+        <span class="feature-icon">📖</span>
+        <div class="feature-name">المصحف الشريف</div>
+        <div class="feature-desc">القرآن الكريم كاملاً بصوت 5 قراء، مع الترجمة والمشاركة، وفهرس قابل للبحث لجميع السور الـ 114.</div>
+      </div>
+      <div class="feature-card" onclick="goTo('adhkar')">
+        <span class="feature-icon">📿</span>
+        <div class="feature-name">الأذكار</div>
+        <div class="feature-desc">أذكار الصباح والمساء والنوم والباقيات الصالحات — مع عدّاد لكل ذكر وحفظ تقدّمك تلقائياً.</div>
+      </div>
+      <div class="feature-card" onclick="goTo('tasbeeh')">
+        <span class="feature-icon">🌟</span>
+        <div class="feature-name">التسبيح المئوي</div>
+        <div class="feature-desc">عدّاد كبير واضح للأذكار الواردة 100 مرة: التهليل، التسبيح، الاستغفار والصلاة على النبي ﷺ.</div>
+      </div>
+      <div class="feature-card" onclick="goTo('tajweed')">
+        <span class="feature-icon">🎙️</span>
+        <div class="feature-name">دليل التجويد</div>
+        <div class="feature-desc">دليل تفاعلي شامل لجميع أحكام التجويد (النون والميم والمد والقلقلة...) بشرح الشيخ أيمن سويد بالفيديو.</div>
+      </div>
+    </div>
+
+    <div class="info-banner">
+      <strong>📌 ملاحظة:</strong>
+      هذا البرنامج يعمل بالكامل على جهازك (Offline-ready) بعد فتحه أول مرة باستثناء تشغيل صوت القرآن وبيانات السور التي تحتاج إنترنت.
+      تقدّم العدّادات يُحفظ تلقائياً في جهازك.
+    </div>
+
+    <div class="info-banner" style="margin-top:1rem;background:linear-gradient(135deg,#e8f5e9,#f5efe0);border-color:var(--green);border-right-color:var(--green)">
+      <strong>📢 نشره صدقة جارية:</strong>
+      قال ﷺ: «إذا مات الإنسان انقطع عمله إلا من ثلاث: صدقة جارية، أو علم يُنتفع به، أو ولد صالح يدعو له» — رواه مسلم.
+      شارك هذا البرنامج مع من تحب فأجره — بإذن الله — يصلك.
+    </div>
+  </section>
+
+  <!-- ============ QURAN (iframe) ============ -->
+  <section id="page-quran" class="page">
+    <h2 class="section-title">📖 المصحف الشريف</h2>
+    <div class="divider"></div>
+    <p class="iframe-hint">يفتح المصحف داخل البرنامج — اضغط على ☰ لاختيار السورة. التشغيل الصوتي يحتاج اتصالاً بالإنترنت.</p>
+    <div class="iframe-page">
+      <iframe id="quran-frame" data-srcdoc="<!DOCTYPE html>
+<html lang=&quot;ar&quot; dir=&quot;rtl&quot;>
+<head>
+    <meta charset=&quot;UTF-8&quot;>
+    <meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0, user-scalable=yes&quot;>
+    <title>المصحف التفاعلي | القرآن الكريم والأذكار</title>
+    <!-- Google Fonts -->
+    <link href=&quot;https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+    <!-- Font Awesome للأيقونات -->
+    <link rel=&quot;stylesheet&quot; href=&quot;https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css&quot;>
+    <style>
+        /* --------------------------------------------- */
+        /* الأنماط الرئيسية                               */
+        /* --------------------------------------------- */
+        :root {
+            --bg-color: #121212;
+            --text-color: #eee;
+            --accent-color: #34d399;
+            --card-bg: #1e1e1e;
+            --header-bg: #07132b;
+            --border-color: #333;
+        }
+
+        body.light {
+            --bg-color: #f4f4f9;
+            --text-color: #222;
+            --accent-color: #008060;
+            --card-bg: #fff;
+            --header-bg: #e8f0fe;
+            --border-color: #ddd;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: row-reverse;
+            height: 100vh;
+            overflow: hidden;
+            transition: background 0.3s, color 0.3s;
+        }
+
+        /* القائمة الجانبية */
+        .sidebar {
+            width: 280px;
+            background: var(--card-bg);
+            border-left: 1px solid var(--border-color);
+            padding: 15px;
+            overflow-y: auto;
+            transition: transform 0.3s ease;
+            z-index: 90;
+        }
+
+        .sidebar h2, .sidebar h3 {
+            text-align: center;
+            color: var(--accent-color);
+            margin-top: 10px;
+            margin-bottom: 15px;
+        }
+
+        .search-box {
+            width: 100%;
+            padding: 10px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-color);
+            margin: 10px 0;
+            font-size: 16px;
+            direction: ltr;
+        }
+
+        .surah {
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.3s;
+            text-align: right;
+            font-weight: bold;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .surah:hover {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        /* القسم الرئيسي */
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .top-bar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .hamburger {
+            display: none;
+            font-size: 26px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            color: var(--accent-color);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .theme-btn, .translate-btn, select, .share-btn, .azkar-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            padding: 8px 16px;
+            cursor: pointer;
+            transition: transform 0.2s, background 0.2s;
+            font-size: 14px;
+        }
+
+        .theme-btn:hover, .translate-btn:hover, select:hover, .share-btn:hover, .azkar-btn:hover {
+            transform: scale(1.02);
+            background: #06b48a;
+        }
+
+        select {
+            border-radius: 20px;
+            padding: 6px 12px;
+        }
+
+        /* عرض الآيات */
+        .ayah-container {
+            flex: 1;
+            overflow-y: auto;
+            background: var(--card-bg);
+            border-radius: 15px;
+            padding: 25px;
+            line-height: 2.3;
+            font-size: 24px;
+            direction: rtl;
+            text-align: justify;
+            font-family: 'Amiri Quran', serif;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .bismillah {
+            text-align: center;
+            color: var(--accent-color);
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .ayah-number {
+            color: var(--accent-color);
+            margin: 0 8px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .translation {
+            display: none;
+            color: var(--text-color);
+            font-size: 18px;
+            line-height: 1.8;
+            margin-top: 15px;
+            font-family: &quot;Segoe UI&quot;, Arial;
+            border-right: 2px solid var(--accent-color);
+            padding-right: 15px;
+        }
+
+        .show-translation .translation {
+            display: block;
+        }
+
+        .fade-in {
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* مشغل الصوت */
+        .audio-player {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--card-bg);
+            border-radius: 60px;
+            padding: 8px 20px;
+            margin-top: 12px;
+            border: 1px solid var(--border-color);
+        }
+
+        .progress {
+            flex: 1;
+            height: 5px;
+            background: #444;
+            border-radius: 5px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0;
+            background: var(--accent-color);
+        }
+
+        .audio-btn {
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+
+        /* نافذة الأذكار */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.85);
+            backdrop-filter: blur(8px);
+            overflow-y: auto;
+        }
+
+        .modal-content {
+            background: var(--card-bg);
+            margin: 5% auto;
+            padding: 25px;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 600px;
+            direction: rtl;
+            border: 1px solid var(--accent-color);
+        }
+
+        .modal-content h2 {
+            color: var(--accent-color);
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-content h3 {
+            color: var(--accent-color);
+            margin: 20px 0 10px;
+            border-right: 3px solid var(--accent-color);
+            padding-right: 10px;
+        }
+
+        .zekr-item {
+            background: rgba(255,255,255,0.05);
+            padding: 12px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+            border-right: 3px solid var(--accent-color);
+        }
+
+        .zekr-text {
+            font-size: 1rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+            line-height: 1.7;
+        }
+
+        .zekr-count {
+            font-size: 0.8rem;
+            color: var(--accent-color);
+            opacity: 0.8;
+        }
+
+        .close-modal {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+
+        .loader {
+            border: 4px solid rgba(255,255,255,0.2);
+            border-top: 4px solid var(--accent-color);
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        footer {
+            text-align: center;
+            padding: 10px;
+            font-size: 11px;
+            opacity: 0.8;
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-top: 10px;
+        }
+
+        .credits {
+            font-size: 10px;
+            color: var(--accent-color);
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                position: fixed;
+                top: 0;
+                right: 0;
+                height: 100%;
+                transform: translateX(100%);
+                z-index: 100;
+                width: 260px;
+            }
+            .sidebar.active {
+                transform: translateX(0);
+            }
+            .hamburger {
+                display: block;
+            }
+            .ayah-container {
+                font-size: 18px;
+                padding: 12px;
+            }
+            .zekr-text {
+                font-size: 0.9rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- القسم الرئيسي (المصحف) -->
+    <div class=&quot;main&quot;>
+        <div class=&quot;top-bar&quot;>
+            <button class=&quot;hamburger&quot; id=&quot;menuBtn&quot;><i class=&quot;fas fa-bars&quot;></i></button>
+            <h1 id=&quot;surahTitle&quot;>القرآن الكريم</h1>
+            <div class=&quot;button-group&quot;>
+                <select id=&quot;reciterSelect&quot;>
+                    <option value=&quot;alafasy&quot;>🎧 مشاري العفاسي</option>
+                    <option value=&quot;maher&quot;>🎧 ماهر المعيقلي</option>
+                    <option value=&quot;minshawy&quot;>🎧 محمد المنشاوي</option>
+                    <option value=&quot;hosary&quot;>🎧 محمود الحصري</option>
+                    <option value=&quot;ajmy&quot;>🎧 أحمد العجمي</option>
+                </select>
+                <button class=&quot;translate-btn&quot; id=&quot;toggleTranslation&quot;>🌐 ترجمة</button>
+                <button class=&quot;theme-btn&quot; id=&quot;themeToggle&quot;>☀️ النهاري</button>
+                <button class=&quot;share-btn&quot; id=&quot;shareBtn&quot;>📤 مشاركة</button>
+                <button class=&quot;azkar-btn&quot; id=&quot;azkarBtn&quot;><i class=&quot;fas fa-praying-hands&quot;></i> أذكار</button>
+            </div>
+        </div>
+
+        <div class=&quot;ayah-container fade-in&quot; id=&quot;ayahContainer&quot;>
+            <div class=&quot;loader&quot;></div>
+            <p style=&quot;text-align:center;&quot;>🌟 اختر سورة من القائمة</p>
+        </div>
+
+        <div class=&quot;audio-player&quot; id=&quot;audioPlayer&quot; style=&quot;display:none;&quot;>
+            <button id=&quot;playBtn&quot; class=&quot;audio-btn&quot;><i class=&quot;fas fa-play&quot;></i></button>
+            <div class=&quot;progress&quot; id=&quot;progress&quot;><div class=&quot;progress-bar&quot; id=&quot;progressBar&quot;></div></div>
+            <span id=&quot;currentTime&quot;>0:00</span>
+            <button id=&quot;downloadBtn&quot; class=&quot;audio-btn&quot;><i class=&quot;fas fa-download&quot;></i></button>
+        </div>
+
+        <footer>
+            <div>📖 المصحف التفاعلي | القرآن الكريم والأذكار</div>
+            <div class=&quot;credits&quot;>
+                🧡 المشروع الأصلي: <strong>Mohamed Alsayed</strong> (GitHub: mo-alsayed)<br>
+                📿 بيانات الأذكار: <strong>Wick Studio</strong> (GitHub: wickstudio)<br>
+                ✨ نسخة مطورة كصدقة جارية
+            </div>
+        </footer>
+    </div>
+
+    <!-- القائمة الجانبية -->
+    <div class=&quot;sidebar&quot; id=&quot;sidebar&quot;>
+        <h2><i class=&quot;fas fa-book&quot;></i> السور</h2>
+        <input type=&quot;text&quot; id=&quot;searchBox&quot; class=&quot;search-box&quot; placeholder=&quot;🔍 بحث...&quot; />
+        <div id=&quot;surahList&quot;></div>
+        <hr style=&quot;margin: 15px 0; border-color: var(--accent-color);&quot;>
+        <h3><i class=&quot;fas fa-info-circle&quot;></i> عن الأذكار</h3>
+        <p style=&quot;font-size: 12px; line-height: 1.6;&quot;>
+            📿 أذكار الصباح والمساء والليل من السنة النبوية<br>
+            📚 المصدر: <strong>Wick Studio Islamic Adkar API</strong>
+        </p>
+    </div>
+
+    <!-- نافذة الأذكار -->
+    <div id=&quot;azkarModal&quot; class=&quot;modal&quot;>
+        <div class=&quot;modal-content&quot;>
+            <span class=&quot;close-modal&quot; id=&quot;closeAzkarBtn&quot;>&amp;times;</span>
+            <h2><i class=&quot;fas fa-praying-hands&quot;></i> أذكار اليوم</h2>
+            <div id=&quot;azkarList&quot;></div>
+            <div style=&quot;margin-top: 15px; text-align: center; font-size: 11px; opacity: 0.6;&quot;>
+                المصدر: Wick Studio Islamic Adkar API
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================================
+        // متغيرات المصحف
+        // ==========================================================
+        const surahListDiv = document.getElementById(&quot;surahList&quot;);
+        const ayahContainer = document.getElementById(&quot;ayahContainer&quot;);
+        const searchBox = document.getElementById(&quot;searchBox&quot;);
+        const surahTitle = document.getElementById(&quot;surahTitle&quot;);
+        const themeToggle = document.getElementById(&quot;themeToggle&quot;);
+        const sidebar = document.getElementById(&quot;sidebar&quot;);
+        const menuBtn = document.getElementById(&quot;menuBtn&quot;);
+        const toggleTranslation = document.getElementById(&quot;toggleTranslation&quot;);
+        const reciterSelect = document.getElementById(&quot;reciterSelect&quot;);
+        const audioPlayer = document.getElementById(&quot;audioPlayer&quot;);
+        const playBtn = document.getElementById(&quot;playBtn&quot;);
+        const progress = document.getElementById(&quot;progress&quot;);
+        const progressBar = document.getElementById(&quot;progressBar&quot;);
+        const currentTimeEl = document.getElementById(&quot;currentTime&quot;);
+        const downloadBtn = document.getElementById(&quot;downloadBtn&quot;);
+        const shareBtn = document.getElementById(&quot;shareBtn&quot;);
+
+        let audio = new Audio();
+        let showTranslation = false;
+
+        const reciters = {
+            &quot;alafasy&quot;: &quot;https://server8.mp3quran.net/afs/&quot;,
+            &quot;maher&quot;: &quot;https://server12.mp3quran.net/maher/&quot;,
+            &quot;minshawy&quot;: &quot;https://server10.mp3quran.net/minsh/Almusshaf-Al-Mojawwad/&quot;,
+            &quot;hosary&quot;: &quot;https://server13.mp3quran.net/husr/Rewayat-Qalon-A-n-Nafi/&quot;,
+            &quot;ajmy&quot;: &quot;https://server10.mp3quran.net/ajm/&quot;
+        };
+        let currentReciter = reciterSelect.value;
+
+        let lastSurahNumber = localStorage.getItem(&quot;lastSurahNumber&quot;);
+
+        reciterSelect.addEventListener(&quot;change&quot;, () => {
+            currentReciter = reciterSelect.value;
+            if (audio.src) {
+                const fileName = audio.src.split(&quot;/&quot;).pop();
+                audio.src = reciters[currentReciter] + fileName;
+                audio.play();
+                playBtn.innerHTML = '<i class=&quot;fas fa-pause&quot;></i>';
+            }
+        });
+
+        menuBtn.addEventListener(&quot;click&quot;, () => sidebar.classList.toggle(&quot;active&quot;));
+
+        // جلب السور
+        fetch(&quot;https://api.alquran.cloud/v1/surah&quot;)
+            .then(res => res.json())
+            .then(data => {
+                data.data.forEach(surah => {
+                    const div = document.createElement(&quot;div&quot;);
+                    div.className = &quot;surah&quot;;
+                    div.textContent = `${surah.number}. ${surah.name} (${surah.englishName})`;
+                    div.onclick = () => {
+                        loadSurah(surah.number, surah.englishName, surah.name);
+                        sidebar.classList.remove(&quot;active&quot;);
+                        localStorage.setItem(&quot;lastSurahNumber&quot;, surah.number);
+                    };
+                    surahListDiv.appendChild(div);
+                });
+                if (lastSurahNumber) loadSurah(lastSurahNumber, &quot;&quot;, &quot;&quot;);
+            });
+
+        searchBox.addEventListener(&quot;input&quot;, () => {
+            const filter = searchBox.value.toLowerCase();
+            document.querySelectorAll(&quot;.surah&quot;).forEach(s => {
+                s.style.display = s.textContent.toLowerCase().includes(filter) ? &quot;block&quot; : &quot;none&quot;;
+            });
+        });
+
+        async function loadSurah(number, englishName, arabicName) {
+            ayahContainer.innerHTML = `<div class=&quot;loader&quot;></div><p style=&quot;text-align:center;&quot;>جاري التحميل...</p>`;
+            surahTitle.textContent = `${arabicName || &quot;السورة&quot;} ${englishName ? `(${englishName})` : &quot;&quot;}`;
+
+            const [arabicRes, englishRes] = await Promise.all([
+                fetch(`https://api.alquran.cloud/v1/surah/${number}`),
+                fetch(`https://api.alquran.cloud/v1/surah/${number}/en.asad`)
+            ]);
+            const arabic = await arabicRes.json();
+            const english = await englishRes.json();
+
+            let text = (number !== 9 &amp;&amp; number !== 1) ? '<div class=&quot;bismillah&quot;>﷽</div>' : &quot;&quot;;
+            arabic.data.ayahs.forEach((ayah, i) => {
+                let ayahText = ayah.text;
+                if (i === 0 &amp;&amp; number !== 1 &amp;&amp; ayahText.startsWith(&quot;بِسۡمِ ٱللَّهِ&quot;)) {
+                    ayahText = ayahText.replace(&quot;بِسۡمِ ٱللَّهِ ٱلرَّحۡمَـٰنِ ٱلرَّحِیمِ&quot;, &quot;&quot;).trim();
+                }
+                text += `<span>${ayahText}<span class=&quot;ayah-number&quot;>﴿${ayah.numberInSurah}﴾</span></span>
+                        <div class=&quot;translation&quot;>${english.data.ayahs[i]?.text || &quot;&quot;}</div>`;
+            });
+
+            ayahContainer.innerHTML = `<div class=&quot;fade-in ${showTranslation ? 'show-translation' : ''}&quot;>${text}</div>`;
+
+            const paddedNumber = String(number).padStart(3, &quot;0&quot;);
+            const audioSrc = `${reciters[currentReciter]}${paddedNumber}.mp3`;
+            audio.src = audioSrc;
+            downloadBtn.onclick = () => window.open(audioSrc, &quot;_blank&quot;);
+            audioPlayer.style.display = &quot;flex&quot;;
+            playBtn.innerHTML = '<i class=&quot;fas fa-play&quot;></i>';
+            progressBar.style.width = &quot;0%&quot;;
+        }
+
+        playBtn.addEventListener(&quot;click&quot;, () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.innerHTML = '<i class=&quot;fas fa-pause&quot;></i>';
+            } else {
+                audio.pause();
+                playBtn.innerHTML = '<i class=&quot;fas fa-play&quot;></i>';
+            }
+        });
+
+        audio.addEventListener(&quot;timeupdate&quot;, () => {
+            if (audio.duration) {
+                progressBar.style.width = `${(audio.currentTime / audio.duration) * 100}%`;
+                const m = Math.floor(audio.currentTime / 60);
+                const s = Math.floor(audio.currentTime % 60);
+                currentTimeEl.textContent = `${m}:${s < 10 ? &quot;0&quot; : &quot;&quot;}${s}`;
+            }
+        });
+
+        progress.addEventListener(&quot;click&quot;, (e) => {
+            if (audio.duration) {
+                audio.currentTime = (e.offsetX / progress.clientWidth) * audio.duration;
+            }
+        });
+
+        themeToggle.addEventListener(&quot;click&quot;, () => {
+            document.body.classList.toggle(&quot;light&quot;);
+            themeToggle.innerHTML = document.body.classList.contains(&quot;light&quot;) ? '<i class=&quot;fas fa-moon&quot;></i> الليلي' : '<i class=&quot;fas fa-sun&quot;></i> النهاري';
+        });
+
+        toggleTranslation.addEventListener(&quot;click&quot;, () => {
+            showTranslation = !showTranslation;
+            const container = document.querySelector(&quot;.ayah-container .fade-in&quot;);
+            if (container) {
+                if (showTranslation) container.classList.add(&quot;show-translation&quot;);
+                else container.classList.remove(&quot;show-translation&quot;);
+            }
+            toggleTranslation.innerHTML = showTranslation ? '❌ إخفاء' : '🌐 ترجمة';
+        });
+
+        shareBtn.addEventListener(&quot;click&quot;, () => {
+            if (navigator.share) navigator.share({ title: &quot;المصحف التفاعلي&quot;, text: `سورة ${surahTitle.innerText}`, url: window.location.href });
+            else alert(&quot;يمكنك مشاركة الرابط: &quot; + window.location.href);
+        });
+
+        // ==========================================================
+        // الأذكار - باستخدام JSON مباشر من GitHub (من الملفات التي أرسلتها)
+        // ==========================================================
+        const azkarBtn = document.getElementById(&quot;azkarBtn&quot;);
+        const azkarModal = document.getElementById(&quot;azkarModal&quot;);
+        const closeAzkarBtn = document.getElementById(&quot;closeAzkarBtn&quot;);
+        const azkarListDiv = document.getElementById(&quot;azkarList&quot;);
+
+        // روابط JSON المباشرة (بعد تطبيق قاعدة raw)
+        const azkarUrls = {
+            morning: 'https://raw.githubusercontent.com/wickstudio/islamic-adkar-api/main/adkar-api/morning.json',
+            evening: 'https://raw.githubusercontent.com/wickstudio/islamic-adkar-api/main/adkar-api/evening.json',
+            night: 'https://raw.githubusercontent.com/wickstudio/islamic-adkar-api/main/adkar-api/night.json'
+        };
+
+        async function loadAzkar() {
+            azkarListDiv.innerHTML = '<div class=&quot;loader&quot;></div><p style=&quot;text-align:center;&quot;>جاري تحميل الأذكار...</p>';
+            try {
+                const [morning, evening, night] = await Promise.all([
+                    fetch(azkarUrls.morning).then(r => r.json()),
+                    fetch(azkarUrls.evening).then(r => r.json()),
+                    fetch(azkarUrls.night).then(r => r.json())
+                ]);
+
+                let html = '';
+
+                // أذكار الصباح
+                html += '<h3>🌅 أذكار الصباح</h3>';
+                if (morning &amp;&amp; morning.length) {
+                    morning.slice(0, 15).forEach(z => {
+                        html += `<div class=&quot;zekr-item&quot;><div class=&quot;zekr-text&quot;>${z}</div></div>`;
+                    });
+                    if (morning.length > 15) {
+                        html += `<div class=&quot;zekr-item&quot; style=&quot;text-align:center;&quot;><small>+ ${morning.length - 15} أذكار أخرى...</small></div>`;
+                    }
+                } else { html += '<p>لا توجد بيانات</p>'; }
+
+                // أذكار المساء
+                html += '<h3>🌙 أذكار المساء</h3>';
+                if (evening &amp;&amp; evening.length) {
+                    evening.slice(0, 15).forEach(z => {
+                        html += `<div class=&quot;zekr-item&quot;><div class=&quot;zekr-text&quot;>${z}</div></div>`;
+                    });
+                    if (evening.length > 15) {
+                        html += `<div class=&quot;zekr-item&quot; style=&quot;text-align:center;&quot;><small>+ ${evening.length - 15} أذكار أخرى...</small></div>`;
+                    }
+                } else { html += '<p>لا توجد بيانات</p>'; }
+
+                // أذكار الليل
+                html += '<h3>⭐ أذكار الليل</h3>';
+                if (night &amp;&amp; night.length) {
+                    night.slice(0, 15).forEach(z => {
+                        html += `<div class=&quot;zekr-item&quot;><div class=&quot;zekr-text&quot;>${z}</div></div>`;
+                    });
+                    if (night.length > 15) {
+                        html += `<div class=&quot;zekr-item&quot; style=&quot;text-align:center;&quot;><small>+ ${night.length - 15} أذكار أخرى...</small></div>`;
+                    }
+                } else { html += '<p>لا توجد بيانات</p>'; }
+
+                azkarListDiv.innerHTML = html;
+            } catch (error) {
+                console.error(error);
+                azkarListDiv.innerHTML = '<p style=&quot;color:#ff8888; text-align:center;&quot;>⚠️ خطأ في تحميل الأذكار. تأكد من اتصالك بالإنترنت.</p>';
+            }
+        }
+
+        azkarBtn.onclick = () => {
+            azkarModal.style.display = &quot;block&quot;;
+            loadAzkar();
+        };
+        closeAzkarBtn.onclick = () => { azkarModal.style.display = &quot;none&quot;; };
+        window.onclick = (e) => { if (e.target === azkarModal) azkarModal.style.display = &quot;none&quot;; };
+
+        // تفعيل الوضع الليلي حسب تفضيل النظام
+        if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+            document.body.classList.add('light');
+            themeToggle.innerHTML = '<i class=&quot;fas fa-moon&quot;></i> الليلي';
+        }
+    </script>
+</body>
+</html>" title="المصحف التفاعلي" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- ============ ADHKAR ============ -->
+  <section id="page-adhkar" class="page">
+    <h2 class="section-title">📿 أذكار المسلم</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">من السنة النبوية الصحيحة — اضغط على البطاقة لزيادة العدّاد، وتقدّمك يُحفظ تلقائياً</p>
+
+    <div class="adhkar-tabs" id="adhkar-tabs"></div>
+    <div class="dhikr-grid" id="adhkar-grid"></div>
+
+    <div class="reset-bar">
+      <button class="btn-reset" onclick="resetAdhkarCounters()">
+        <span>🔄</span> إعادة ضبط العدّادات
+      </button>
+    </div>
+  </section>
+
+  <!-- ============ TASBEEH (100x) ============ -->
+  <section id="page-tasbeeh" class="page">
+    <h2 class="section-title">🌟 التسبيح المئوي</h2>
+    <div class="divider"></div>
+    <p class="section-subtitle">الأذكار العظيمة الواردة في السنة — قال ﷺ: «من قالها مئة مرة...»</p>
+
+    <div class="tasbeeh-wrap">
+      <div class="tasbeeh-card">
+        <div class="tasbeeh-selector" id="tasbeeh-selector"></div>
+        <div class="tasbeeh-text" id="tasbeeh-text">لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير</div>
+        <div class="tasbeeh-count" id="tasbeeh-count">0</div>
+        <div class="tasbeeh-target">من <span id="tasbeeh-target">100</span> مرة</div>
+        <div class="tasbeeh-progress"><div class="tasbeeh-progress-bar" id="tasbeeh-bar"></div></div>
+        <button class="btn-tasbeeh" id="btn-tasbeeh" onclick="incrementTasbeeh()">سَبِّحْ ✨</button>
+        <div style="margin-top:1rem;">
+          <button class="btn-reset-tasbeeh" onclick="resetTasbeehCurrent()">إعادة الذكر الحالي</button>
+          <button class="btn-reset-tasbeeh" onclick="resetTasbeehAll()">إعادة كل الأذكار</button>
+        </div>
+      </div>
+
+      <div class="hadith-list">
+        <div class="hadith-item">
+          <strong>1. سبحان الله وبحمده (100 مرة)</strong>
+          قال ﷺ: <em>«من قال سبحان الله وبحمده في يوم مئة مرة، حُطّت خطاياه وإن كانت مثل زبد البحر»</em> — متفق عليه.
+        </div>
+        <div class="hadith-item">
+          <strong>2. لا إله إلا الله وحده لا شريك له... (100 مرة)</strong>
+          قال ﷺ: <em>«من قالها في يوم مئة مرة كانت له عَدْل عشر رقاب، وكُتبت له مئة حسنة، ومُحيت عنه مئة سيئة، وكانت له حِرزاً من الشيطان يومه ذلك حتى يمسي»</em> — متفق عليه.
+        </div>
+        <div class="hadith-item">
+          <strong>3. أستغفر الله وأتوب إليه (100 مرة)</strong>
+          قال ﷺ: <em>«يا أيها الناس توبوا إلى الله، فإني أتوب إليه في اليوم مئة مرة»</em> — رواه مسلم.
+        </div>
+        <div class="hadith-item">
+          <strong>4. اللهم صلِّ وسلم على نبينا محمد (10 مرات صباحاً ومساءً)</strong>
+          قال ﷺ: <em>«من صلى عليّ حين يصبح عشراً وحين يمسي عشراً أدركته شفاعتي يوم القيامة»</em> — رواه الطبراني.
+        </div>
+        <div class="hadith-item">
+          <strong>5. سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر</strong>
+          قال ﷺ: <em>«لأن أقول سبحان الله، والحمد لله، ولا إله إلا الله، والله أكبر، أحبّ إليّ مما طلعت عليه الشمس»</em> — رواه مسلم.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ TAJWEED (iframe) ============ -->
+  <section id="page-tajweed" class="page">
+    <h2 class="section-title">🎙️ دليل التجويد الشامل</h2>
+    <div class="divider"></div>
+    <p class="iframe-hint">دليل تفاعلي كامل لأحكام التجويد بشرح فضيلة الدكتور أيمن سويد — يفتح روابط الفيديو في يوتيوب.</p>
+    <div class="iframe-page">
+      <iframe id="tajweed-frame" data-srcdoc="<!DOCTYPE html>
+<html lang=&quot;ar&quot; dir=&quot;rtl&quot;>
+<head>
+<meta charset=&quot;UTF-8&quot;>
+<meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;>
+<title>دليل التجويد — بصوت الشيخ أيمن سويد</title>
+<link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;>
+<link href=&quot;https://fonts.googleapis.com/css2?family=Amiri+Quran&amp;family=Amiri:wght@400;700&amp;family=Tajawal:wght@300;400;500;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --gold:#C9A84C;--gold2:#E8C76A;--dark:#1A1208;--parchment:#FDF6E3;
+  --green:#2D5A27;--green2:#3D7A35;--red:#8B1A1A;--blue:#1A3A6B;
+  --teal:#1A5A5A;--purple:#4A1A6B;--border:#D4B483;
+  --card:#FFFEF7;--shadow:rgba(26,18,8,0.15);--orange:#8B4513;
+}
+body{font-family:'Tajawal',sans-serif;background:var(--parchment);color:var(--dark);direction:rtl;min-height:100vh;}
+.wrap{max-width:920px;margin:0 auto;padding:1.5rem 1rem 4rem;}
+
+/* HEADER */
+.hdr{text-align:center;padding:2rem 1rem 1.5rem;border-bottom:2px solid var(--gold);margin-bottom:2rem;}
+.hdr::before{content:'﷽';font-family:'Amiri Quran';font-size:2.2rem;color:var(--gold);display:block;margin-bottom:.5rem;}
+.hdr h1{font-family:'Amiri';font-size:2.2rem;font-weight:700;color:var(--dark);}
+.hdr .sub{font-size:.92rem;color:#5a4a2a;margin-top:.35rem;}
+.sheikh-badge{display:inline-flex;align-items:center;gap:.5rem;background:#f5efe0;border:1.5px solid var(--gold);border-radius:20px;padding:.35rem 1rem;margin-top:.7rem;font-size:.85rem;font-weight:600;color:#5a3a10;}
+
+/* NAV */
+.nav{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.8rem;justify-content:center;}
+.nb{font-family:'Tajawal';font-size:.8rem;padding:.38rem .85rem;border:1.5px solid var(--border);background:var(--card);color:var(--dark);border-radius:20px;cursor:pointer;transition:all .2s;font-weight:500;}
+.nb:hover,.nb.on{background:var(--gold);border-color:var(--gold);color:#fff;}
+
+/* SECTIONS */
+.sec{display:none;animation:fi .3s ease}
+.sec.on{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.stitle{font-family:'Amiri';font-size:1.55rem;font-weight:700;color:var(--dark);border-right:4px solid var(--gold);padding-right:.75rem;margin-bottom:1.2rem;}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.2rem 1.3rem;margin-bottom:1rem;box-shadow:0 2px 8px var(--shadow);}
+.ctitle{font-family:'Amiri';font-size:1.1rem;font-weight:700;margin-bottom:.5rem;}
+.cbody{font-size:.89rem;line-height:1.95;color:#3a2e1a;}
+
+/* ===== VIDEO CARDS ===== */
+.vid-box{background:linear-gradient(135deg,#1e1408 0%,#2d1e08 100%);border-radius:14px;padding:1.1rem;margin-bottom:1.2rem;border:2px solid var(--gold);}
+.vid-box-header{display:flex;align-items:center;gap:.6rem;margin-bottom:.85rem;}
+.vid-mic{font-size:1.3rem;}
+.vid-box-title{color:#f5e8c0;font-family:'Amiri';font-size:1rem;font-weight:700;line-height:1.4;}
+.vid-box-sub{color:#c9a84c;font-size:.73rem;margin-top:.15rem;}
+.vid-list{display:flex;flex-direction:column;gap:.6rem;}
+.vid-item{display:flex;align-items:center;gap:.75rem;background:rgba(255,255,255,0.05);border:1px solid rgba(201,168,76,0.25);border-radius:10px;padding:.6rem .8rem;text-decoration:none;transition:all .22s;cursor:pointer;}
+.vid-item:hover{background:rgba(201,168,76,0.15);border-color:rgba(201,168,76,0.6);transform:translateX(-2px);}
+.vid-thumb{position:relative;flex-shrink:0;width:90px;height:52px;border-radius:7px;overflow:hidden;background:#111;}
+.vid-thumb img{width:100%;height:100%;object-fit:cover;display:block;}
+.vid-thumb-overlay{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,0.3);}
+.play-btn{width:26px;height:26px;background:rgba(255,0,0,0.85);border-radius:50%;display:flex;align-items:center;justify-content:center;}
+.play-btn::after{content:'';border-style:solid;border-width:5px 0 5px 10px;border-color:transparent transparent transparent #fff;margin-right:-2px;}
+.vid-info{flex:1;min-width:0;}
+.vid-ep{font-size:.7rem;color:#c9a84c;margin-bottom:.15rem;}
+.vid-name{color:#f0e0b0;font-size:.84rem;font-weight:500;line-height:1.4;}
+.vid-dur{font-size:.68rem;color:rgba(240,224,176,0.5);margin-top:.15rem;}
+.vid-arrow{color:#c9a84c;font-size:1rem;flex-shrink:0;}
+
+/* RULE GRID */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:.75rem;margin-bottom:1.2rem;}
+.rc{background:var(--card);border-radius:12px;border:1.5px solid var(--border);padding:1rem;cursor:pointer;transition:all .25s;position:relative;overflow:hidden;}
+.rc::before{content:'';position:absolute;top:0;right:0;width:4px;height:100%;}
+.rc.cg::before{background:var(--green)}.rc.cr::before{background:var(--red)}.rc.cb::before{background:var(--blue)}
+.rc.ct::before{background:var(--teal)}.rc.cp::before{background:var(--purple)}.rc.co::before{background:var(--gold)}
+.rc:hover{transform:translateY(-2px);box-shadow:0 5px 16px var(--shadow);}
+.rc .ra{font-family:'Amiri';font-size:1.4rem;color:var(--gold);margin-bottom:.25rem;}
+.rc .rn{font-weight:700;font-size:.9rem;margin-bottom:.15rem;}
+.rc .re{font-size:.75rem;color:#6a5a3a;}
+
+/* DETAIL PANELS */
+.dp{background:#FFFEF7;border:2px solid var(--gold);border-radius:14px;padding:1.3rem;margin-top:.8rem;display:none;}
+.dp.on{display:block;animation:fi .3s ease}
+.dp .dph{font-family:'Amiri';font-size:1.2rem;font-weight:700;margin-bottom:.65rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;}
+.badge{font-family:'Tajawal';font-size:.72rem;padding:.18rem .55rem;border-radius:20px;font-weight:500;}
+.dpb{font-size:.87rem;line-height:2;color:#3a2e1a;}
+.ex{background:#f5efe0;border-radius:8px;padding:.68rem .95rem;margin-top:.68rem;border-right:3px solid var(--gold);}
+.exl{font-size:.72rem;color:#7a6a4a;margin-bottom:.25rem;}
+.exa{font-family:'Amiri Quran';font-size:1.72rem;line-height:2.4;direction:rtl;}
+.cbtn{float:left;background:none;border:none;font-size:1.1rem;cursor:pointer;color:#9a8a6a;padding:.1rem .4rem;}
+.cbtn:hover{color:var(--red)}
+
+/* TABLES */
+.tbl{width:100%;border-collapse:collapse;font-size:.83rem;margin-top:.65rem;}
+.tbl th{background:#f0e8cc;padding:.56rem .72rem;font-weight:700;border:1px solid var(--border);text-align:right;}
+.tbl td{padding:.5rem .72rem;border:1px solid var(--border);text-align:right;line-height:1.75;}
+.tbl tr:nth-child(even){background:#faf5e8;}
+.tbl .ar{font-family:'Amiri Quran';font-size:1.25rem;}
+
+/* HIGHLIGHTS */
+.hg{color:#9b2335;font-weight:700}.hm{color:#1a3a6b;font-weight:700;text-decoration:underline;text-decoration-color:#1a3a6b}
+.hq{color:#2D5A27;font-weight:700}.hi{color:#4A1A6B;font-weight:700}.hk{color:#1A5A5A;font-weight:700}.hb{color:#8B4513;font-weight:700}
+.tip{background:#FFF8E1;border:1px solid #f0d080;border-radius:8px;padding:.65rem .92rem;font-size:.83rem;margin-top:.68rem;color:#5a4a1a;}
+.tip::before{content:'💡 '}
+
+/* SIFAT */
+.sif-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.75rem;margin-bottom:1rem;}
+.sif-card{background:var(--card);border:1.5px solid var(--border);border-radius:11px;padding:.9rem 1rem;}
+.sif-card .sc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:.4rem;}
+.sif-card .sc-name{font-family:'Amiri';font-size:1.04rem;font-weight:700;}
+.sif-card .sc-opp{font-size:.7rem;color:#9a8a6a;border:1px solid var(--border);border-radius:10px;padding:.1rem .4rem;}
+.sif-card .sc-ar{font-family:'Amiri Quran';font-size:1.2rem;color:var(--gold);margin-bottom:.28rem;direction:rtl;}
+.sif-card .sc-body{font-size:.78rem;color:#5a4a2a;line-height:1.72;}
+.sif-card .sc-letters{font-family:'Amiri Quran';font-size:.98rem;margin-top:.28rem;direction:rtl;}
+
+/* MAKHAARIJ */
+.mk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.65rem;}
+.mk-c{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:.82rem;text-align:center;}
+.mk-ic{font-size:1.8rem;margin-bottom:.3rem;}
+.mk-t{font-family:'Amiri';font-size:.94rem;font-weight:700;margin-bottom:.2rem;}
+.mk-l{font-family:'Amiri Quran';font-size:1.3rem;color:var(--gold);line-height:1.8;direction:rtl;}
+.mk-s{font-size:.72rem;color:#6a5a3a;margin-top:.15rem;}
+
+/* LEGEND */
+.lpill{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;margin:.12rem;}
+.ldot{width:12px;height:12px;border-radius:50%;flex-shrink:0;}
+
+/* EXERCISE */
+.ex-tabs{display:flex;gap:.38rem;margin-bottom:.9rem;flex-wrap:wrap;}
+.xtab{font-family:'Tajawal';font-size:.8rem;padding:.35rem .78rem;border:1.5px solid var(--border);background:var(--card);border-radius:8px;cursor:pointer;font-weight:500;transition:all .2s;}
+.xtab.on{background:var(--green);border-color:var(--green);color:#fff;}
+.xsec{display:none}.xsec.on{display:block;animation:fi .3s ease}
+.qbox{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:1.1rem 1.2rem;margin-bottom:.88rem;}
+.qnum{font-size:.73rem;color:#9a8a6a;margin-bottom:.38rem;}
+.qtext{font-family:'Amiri';font-size:1rem;line-height:1.85;margin-bottom:.78rem;}
+.opts{display:flex;flex-direction:column;gap:.4rem;}
+.opt{background:#fff;border:1.5px solid var(--border);border-radius:8px;padding:.6rem .92rem;cursor:pointer;font-size:.87rem;text-align:right;transition:all .2s;font-family:'Tajawal';}
+.opt:hover:not(.locked){border-color:var(--gold);background:#fdf3d8;}
+.opt.ok{background:#e8f5e9;border-color:var(--green);color:var(--green);}
+.opt.no{background:#fce8e8;border-color:var(--red);color:var(--red);}
+.locked{pointer-events:none;}
+.fb{font-size:.82rem;padding:.46rem .72rem;border-radius:6px;margin-top:.48rem;display:none;}
+.fb.on{display:block}.fb.ok{background:#e8f5e9;color:var(--green)}.fb.no{background:#fce8e8;color:var(--red)}
+.score-row{display:flex;align-items:center;gap:.72rem;margin-bottom:.9rem;}
+.score-box{background:var(--card);border:1px solid var(--border);border-radius:8px;padding:.38rem .78rem;font-size:.83rem;font-weight:600;white-space:nowrap;}
+.prog-bar{flex:1;background:#e8e0cc;border-radius:20px;height:7px;overflow:hidden;}
+.prog-fill{background:linear-gradient(90deg,var(--green),var(--gold));height:100%;border-radius:20px;transition:width .4s;}
+.match-wrap{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;}
+.match-col{display:flex;flex-direction:column;gap:.4rem;}
+.match-col h4{font-size:.82rem;color:#7a6a4a;margin-bottom:.18rem;font-weight:600;}
+.mitem{padding:.54rem .85rem;border-radius:8px;border:1.5px solid var(--border);font-size:.87rem;cursor:pointer;transition:all .2s;background:var(--card);text-align:center;font-family:'Tajawal';}
+.mitem:hover:not(.matched){border-color:var(--gold);}
+.mitem.sel{border-color:var(--blue);background:#e8f0fc;color:var(--blue);}
+.mitem.matched{border-color:var(--green);background:#e8f5e9;color:var(--green);cursor:default;}
+.mitem.wf{border-color:var(--red);background:#fce8e8;animation:shake .4s ease;}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.btn{font-family:'Tajawal';padding:.45rem 1.3rem;border-radius:8px;border:none;cursor:pointer;font-size:.87rem;font-weight:600;transition:all .2s;}
+.btn-o{background:transparent;border:1.5px solid var(--gold);color:var(--dark);}.btn-o:hover{background:#fdf3d8;}
+
+@media(max-width:600px){
+  .hdr h1{font-size:1.65rem;}
+  .match-wrap{grid-template-columns:1fr;}
+  .vid-thumb{width:70px;height:42px;}
+}
+</style>
+</head>
+<body>
+<div class=&quot;wrap&quot;>
+
+<!-- HEADER -->
+<div class=&quot;hdr&quot;>
+  <h1>دليل التجويد التفاعلي الشامل</h1>
+  <div class=&quot;sub&quot;>تعلّم أحكام تجويد القرآن الكريم — النسخة الموسَّعة</div>
+  <div class=&quot;sheikh-badge&quot;>🎙️ بشرح فضيلة الدكتور أيمن رشدي سويد — حفظه الله</div>
+</div>
+
+<!-- NAV -->
+<nav class=&quot;nav&quot;>
+  <button class=&quot;nb on&quot;  onclick=&quot;show('s0',this)&quot;>نظرة عامة</button>
+  <button class=&quot;nb&quot; onclick=&quot;show('s1',this)&quot;>النون والتنوين</button>
+  <button class=&quot;nb&quot; onclick=&quot;show('s2',this)&quot;>الميم الساكنة</button>
+  <button class=&quot;nb&quot; onclick=&quot;show('s3',this)&quot;>أحكام المد</button>
+  <button class=&quot;nb&quot; onclick=&quot;show('s4',this)&quot;>القلقلة</button>
+  <button class=&quot;nb&quot; onclick=&quot;show('s5',this)&quot;>التفخيم والترقيق</button>
+  <button class=&quot;nb&quot; onclick=&quot;show('s6',this)&quot;>صفات الحروف</button>
+  <button class=&quot;nb&quot; onclick=&quot;show('s7',this)&quot;>مخارج الحروف</button>
+  <button class=&quot;nb&quot; onclick=&quot;show('s8',this)&quot;>الوقف والابتداء</button>
+  <button class=&quot;nb&quot; onclick=&quot;show('s9',this)&quot;>اللام والراء</button>
+  <button class=&quot;nb&quot; onclick=&quot;show('s10',this)&quot;>الهمز والتسهيل</button>
+  <button class=&quot;nb&quot; onclick=&quot;show('sex',this)&quot;>📝 تمارين</button>
+</nav>
+
+<!-- ============================== S0: OVERVIEW ============================== -->
+<div id=&quot;s0&quot; class=&quot;sec on&quot;>
+  <div class=&quot;stitle&quot;>ما هو علم التجويد؟</div>
+  <div class=&quot;card&quot;>
+    <div class=&quot;ctitle&quot;>التعريف والحكم والفضل</div>
+    <div class=&quot;cbody&quot;>
+      <strong>لغةً:</strong> التحسين والإتقان.<br>
+      <strong>اصطلاحاً:</strong> إعطاء كل حرف حقَّه ومستحقَّه من الصفات والمخارج.<br><br>
+      <strong>حكم تعلّمه:</strong> فرض عين على كل مسلم ومسلمة فيما يقرأه من القرآن الكريم.<br>
+      <strong>فضله:</strong> قال ﷺ: &quot;الذي يقرأ القرآن وهو ماهر به مع السَّفَرة الكرام البررة&quot; (متفق عليه).
+    </div>
+  </div>
+
+  <div class=&quot;vid-box&quot;>
+    <div class=&quot;vid-box-header&quot;><span class=&quot;vid-mic&quot;>🎙️</span>
+      <div><div class=&quot;vid-box-title&quot;>مقدمة في علم التجويد</div><div class=&quot;vid-box-sub&quot;>د. أيمن رشدي سويد — اضغط لفتح الدرس في يوتيوب</div></div>
+    </div>
+    <div class=&quot;vid-list&quot;>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=H6WTnSZ6G-0&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/H6WTnSZ6G-0/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>الحلقة 1</div><div class=&quot;vid-name&quot;>مقدمة في علم التجويد — شرح التجويد المصور</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=dYGT1Rg7DKo&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/dYGT1Rg7DKo/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>نصائح</div><div class=&quot;vid-name&quot;>ملاحظات مهمة لكل من أراد تعلم التجويد</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+    </div>
+  </div>
+
+  <div class=&quot;rgrid&quot;>
+    <div class=&quot;rc cr&quot; onclick=&quot;show('s1',null)&quot;><div class=&quot;ra&quot;>نْ / تنوين</div><div class=&quot;rn&quot;>أحكام النون والتنوين</div><div class=&quot;re&quot;>4 أحكام</div></div>
+    <div class=&quot;rc cb&quot; onclick=&quot;show('s2',null)&quot;><div class=&quot;ra&quot;>مْ</div><div class=&quot;rn&quot;>أحكام الميم الساكنة</div><div class=&quot;re&quot;>3 أحكام</div></div>
+    <div class=&quot;rc ct&quot; onclick=&quot;show('s3',null)&quot;><div class=&quot;ra&quot;>مـَدّ</div><div class=&quot;rn&quot;>أحكام المد</div><div class=&quot;re&quot;>10 أنواع</div></div>
+    <div class=&quot;rc cg&quot; onclick=&quot;show('s4',null)&quot;><div class=&quot;ra&quot;>قَلْقَ</div><div class=&quot;rn&quot;>القلقلة</div><div class=&quot;re&quot;>3 درجات</div></div>
+    <div class=&quot;rc cr&quot; onclick=&quot;show('s5',null)&quot;><div class=&quot;ra&quot;>تفخيم</div><div class=&quot;rn&quot;>التفخيم والترقيق</div><div class=&quot;re&quot;>الراء واللام</div></div>
+    <div class=&quot;rc cp&quot; onclick=&quot;show('s6',null)&quot;><div class=&quot;ra&quot;>صفات</div><div class=&quot;rn&quot;>صفات الحروف</div><div class=&quot;re&quot;>17 صفة</div></div>
+    <div class=&quot;rc co&quot; onclick=&quot;show('s7',null)&quot;><div class=&quot;ra&quot;>مخارج</div><div class=&quot;rn&quot;>مخارج الحروف</div><div class=&quot;re&quot;>17 مخرجاً</div></div>
+    <div class=&quot;rc cg&quot; onclick=&quot;show('s8',null)&quot;><div class=&quot;ra&quot;>وقف</div><div class=&quot;rn&quot;>الوقف والابتداء</div><div class=&quot;re&quot;>4 أنواع</div></div>
+    <div class=&quot;rc cb&quot; onclick=&quot;show('s9',null)&quot;><div class=&quot;ra&quot;>ر / ل</div><div class=&quot;rn&quot;>اللام والراء</div><div class=&quot;re&quot;>أحكام مفصلة</div></div>
+    <div class=&quot;rc ct&quot; onclick=&quot;show('s10',null)&quot;><div class=&quot;ra&quot;>ء</div><div class=&quot;rn&quot;>الهمز والتسهيل</div><div class=&quot;re&quot;>أنواع الهمز</div></div>
+  </div>
+  <div class=&quot;card&quot;>
+    <div class=&quot;ctitle&quot;>دليل الألوان</div>
+    <div style=&quot;display:flex;flex-wrap:wrap;gap:.1rem;margin-top:.4rem;&quot;>
+      <span class=&quot;lpill&quot;><span class=&quot;ldot&quot; style=&quot;background:#9b2335;&quot;></span>غنة</span>
+      <span class=&quot;lpill&quot;><span class=&quot;ldot&quot; style=&quot;background:#1a3a6b;&quot;></span>مد</span>
+      <span class=&quot;lpill&quot;><span class=&quot;ldot&quot; style=&quot;background:#2D5A27;&quot;></span>قلقلة</span>
+      <span class=&quot;lpill&quot;><span class=&quot;ldot&quot; style=&quot;background:#4A1A6B;&quot;></span>إدغام</span>
+      <span class=&quot;lpill&quot;><span class=&quot;ldot&quot; style=&quot;background:#1A5A5A;&quot;></span>إخفاء</span>
+      <span class=&quot;lpill&quot;><span class=&quot;ldot&quot; style=&quot;background:#8B4513;&quot;></span>إقلاب</span>
+      <span class=&quot;lpill&quot;><span class=&quot;ldot&quot; style=&quot;background:#8B1A1A;&quot;></span>إظهار</span>
+    </div>
+  </div>
+</div>
+
+<!-- ============================== S1: NOON ============================== -->
+<div id=&quot;s1&quot; class=&quot;sec&quot;>
+  <div class=&quot;stitle&quot;>أحكام النون الساكنة والتنوين</div>
+  <div class=&quot;vid-box&quot;>
+    <div class=&quot;vid-box-header&quot;><span class=&quot;vid-mic&quot;>🎙️</span>
+      <div><div class=&quot;vid-box-title&quot;>أحكام النون الساكنة والتنوين</div><div class=&quot;vid-box-sub&quot;>د. أيمن سويد — شرح التجويد المصور</div></div>
+    </div>
+    <div class=&quot;vid-list&quot;>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=LYOO-6f3s0U&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/LYOO-6f3s0U/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>الحلقة 25</div><div class=&quot;vid-name&quot;>أحكام النون الساكنة والتنوين — الأربعة كاملة</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=cYzPZmhHAf0&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/cYzPZmhHAf0/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>الحلقة 26</div><div class=&quot;vid-name&quot;>الإدغام والإظهار — شرح منظومة المفيد</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=W11lw7AQ-vw&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/W11lw7AQ-vw/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>درس مركّز</div><div class=&quot;vid-name&quot;>الإظهار الحلقي — أهم دروس التجويد</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+    </div>
+  </div>
+
+  <div class=&quot;rgrid&quot;>
+    <div class=&quot;rc cr&quot; onclick=&quot;td('d1a')&quot;><div class=&quot;ra&quot;>إظـهار</div><div class=&quot;rn&quot;>الإظهار الحلقي</div><div class=&quot;re&quot;>6 حروف حلقية</div></div>
+    <div class=&quot;rc cp&quot; onclick=&quot;td('d1b')&quot;><div class=&quot;ra&quot;>إدغـام</div><div class=&quot;rn&quot;>الإدغام</div><div class=&quot;re&quot;>يرملون — 6 حروف</div></div>
+    <div class=&quot;rc co&quot; onclick=&quot;td('d1c')&quot;><div class=&quot;ra&quot;>إقـلاب</div><div class=&quot;rn&quot;>الإقلاب</div><div class=&quot;re&quot;>حرف واحد: ب</div></div>
+    <div class=&quot;rc cb&quot; onclick=&quot;td('d1d')&quot;><div class=&quot;ra&quot;>إخـفاء</div><div class=&quot;rn&quot;>الإخفاء الحقيقي</div><div class=&quot;re&quot;>15 حرفاً</div></div>
+  </div>
+  <div id=&quot;d1a&quot; class=&quot;dp&quot;>
+    <button class=&quot;cbtn&quot; onclick=&quot;cd('d1a')&quot;>✕</button>
+    <div class=&quot;dph&quot;>الإظهار الحلقي <span class=&quot;badge&quot; style=&quot;background:#fce8e8;color:#8B1A1A;&quot;>6 حروف</span></div>
+    <div class=&quot;dpb&quot;><strong>التعريف:</strong> إخراج النون الساكنة أو التنوين واضحاً بلا غنة ولا إدغام عند الحروف الحلقية.<br>
+    <strong>الحروف:</strong> <span style=&quot;font-family:'Amiri Quran';font-size:1.5rem;color:#8B1A1A;&quot;>ء هـ ع ح غ خ</span></div>
+    <table class=&quot;tbl&quot;>
+      <tr><th>الحرف</th><th>مع نون ساكنة</th><th>مع تنوين</th></tr>
+      <tr><td class=&quot;ar&quot;>ء</td><td class=&quot;ar&quot;>مِ<span class=&quot;hg&quot;>نْ</span> آمَنَ</td><td class=&quot;ar&quot;>سَميعٌ أَليم</td></tr>
+      <tr><td class=&quot;ar&quot;>هـ</td><td class=&quot;ar&quot;>مِ<span class=&quot;hg&quot;>نْ</span> هَادٍ</td><td class=&quot;ar&quot;>نَعيمٌ هَنيء</td></tr>
+      <tr><td class=&quot;ar&quot;>ع</td><td class=&quot;ar&quot;>مِ<span class=&quot;hg&quot;>نْ</span> عِلْم</td><td class=&quot;ar&quot;>عليمٌ عَزيز</td></tr>
+      <tr><td class=&quot;ar&quot;>ح</td><td class=&quot;ar&quot;>يَ<span class=&quot;hg&quot;>نْ</span>حِتون</td><td class=&quot;ar&quot;>عفوٌّ حَليم</td></tr>
+      <tr><td class=&quot;ar&quot;>غ</td><td class=&quot;ar&quot;>مِ<span class=&quot;hg&quot;>نْ</span> غِل</td><td class=&quot;ar&quot;>نَفسٌ غير</td></tr>
+      <tr><td class=&quot;ar&quot;>خ</td><td class=&quot;ar&quot;>مِ<span class=&quot;hg&quot;>نْ</span> خَير</td><td class=&quot;ar&quot;>عليمٌ خَبير</td></tr>
+    </table>
+  </div>
+  <div id=&quot;d1b&quot; class=&quot;dp&quot;>
+    <button class=&quot;cbtn&quot; onclick=&quot;cd('d1b')&quot;>✕</button>
+    <div class=&quot;dph&quot;>الإدغام <span class=&quot;badge&quot; style=&quot;background:#f3e8ff;color:#4A1A6B;&quot;>6 حروف — يَرمَلون</span></div>
+    <div class=&quot;dpb&quot;><strong>التعريف:</strong> إدخال النون في الحرف التالي حتى يصيرا حرفاً مشدداً.<br>
+    ① <strong>إدغام بغنة (ي ن م و):</strong> مع بقاء الغنة حركتين.<br>
+    ② <strong>إدغام بلا غنة (ل ر):</strong> إدغام تام دون غنة.</div>
+    <div class=&quot;ex&quot;><div class=&quot;exl&quot;>إدغام بغنة: مَن يَعمَل</div><div class=&quot;exa&quot;>مَ<span class=&quot;hi&quot;>نْ يَ</span>عمَل ← مَ<span class=&quot;hi&quot;>يَّ</span>عمَل</div></div>
+    <div class=&quot;ex&quot; style=&quot;margin-top:.5rem;&quot;><div class=&quot;exl&quot;>إدغام بلا غنة: مِن رَبِّهم</div><div class=&quot;exa&quot;>مِ<span class=&quot;hk&quot;>نْ رَ</span>بِّهم ← مِ<span class=&quot;hk&quot;>رَّ</span>بِّهم</div></div>
+    <div class=&quot;tip&quot;>استثناء: بُنيان — صِنوان — قِنوان — الدُّنيا (في كلمة واحدة لا إدغام).</div>
+  </div>
+  <div id=&quot;d1c&quot; class=&quot;dp&quot;>
+    <button class=&quot;cbtn&quot; onclick=&quot;cd('d1c')&quot;>✕</button>
+    <div class=&quot;dph&quot;>الإقلاب <span class=&quot;badge&quot; style=&quot;background:#fff3e0;color:#8B4513;&quot;>حرف واحد: ب</span></div>
+    <div class=&quot;dpb&quot;><strong>التعريف:</strong> قلب النون أو التنوين ميماً مخفاةً عند الباء مع الغنة بمقدار حركتين.</div>
+    <div class=&quot;ex&quot;><div class=&quot;exl&quot;>أَنْبِئْهم — سَميعٌ بَصير</div><div class=&quot;exa&quot;>أَ<span class=&quot;hb&quot;>نْبِ</span>ئْهم ← أَ<span class=&quot;hb&quot;>مْبِ</span>ئهم</div></div>
+    <div class=&quot;tip&quot;>يُرمز له في المصاحف بميم صغيرة (م) فوق النون أو التنوين قبل الباء.</div>
+  </div>
+  <div id=&quot;d1d&quot; class=&quot;dp&quot;>
+    <button class=&quot;cbtn&quot; onclick=&quot;cd('d1d')&quot;>✕</button>
+    <div class=&quot;dph&quot;>الإخفاء الحقيقي <span class=&quot;badge&quot; style=&quot;background:#e0f2f1;color:#1A5A5A;&quot;>15 حرفاً</span></div>
+    <div class=&quot;dpb&quot;><strong>التعريف:</strong> النطق بالنون بصفة بين الإظهار والإدغام مع الغنة.<br><br>
+    <span style=&quot;font-family:'Amiri Quran';font-size:1.3rem;color:#1A5A5A;direction:rtl;&quot;>ت ث ج د ذ ز س ش ص ض ط ظ ف ق ك</span><br><br>
+    <em>&quot;صِفْ ذا ثَنا كَم جادَ شَخصٌ قَد سَما — دُمْ طَيِّباً زِدْ في تُقىً ضَع ظالِماً&quot;</em></div>
+    <div class=&quot;ex&quot;><div class=&quot;exl&quot;>مِن تَحتها — إِن كُنتم</div><div class=&quot;exa&quot;>مِ<span class=&quot;hk&quot;>نْ تَ</span>حتها &amp;nbsp;|&amp;nbsp; إِ<span class=&quot;hk&quot;>نْ كُ</span>نتم</div></div>
+  </div>
+</div>
+
+<!-- ============================== S2: MEEM ============================== -->
+<div id=&quot;s2&quot; class=&quot;sec&quot;>
+  <div class=&quot;stitle&quot;>أحكام الميم الساكنة</div>
+  <div class=&quot;vid-box&quot;>
+    <div class=&quot;vid-box-header&quot;><span class=&quot;vid-mic&quot;>🎙️</span>
+      <div><div class=&quot;vid-box-title&quot;>أحكام الميم الساكنة</div><div class=&quot;vid-box-sub&quot;>د. أيمن سويد — الحلقة 24</div></div>
+    </div>
+    <div class=&quot;vid-list&quot;>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=gyrtmirqn_M&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/gyrtmirqn_M/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>الحلقة 24</div><div class=&quot;vid-name&quot;>أحكام الميم الساكنة — الإدغام والإخفاء والإظهار الشفوي</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+    </div>
+  </div>
+  <div class=&quot;rgrid&quot;>
+    <div class=&quot;rc cb&quot; onclick=&quot;td('d2a')&quot;><div class=&quot;ra&quot;>إدغام شفوي</div><div class=&quot;rn&quot;>الإدغام الشفوي</div><div class=&quot;re&quot;>عند الميم فقط</div></div>
+    <div class=&quot;rc ct&quot; onclick=&quot;td('d2b')&quot;><div class=&quot;ra&quot;>إخفاء شفوي</div><div class=&quot;rn&quot;>الإخفاء الشفوي</div><div class=&quot;re&quot;>عند الباء فقط</div></div>
+    <div class=&quot;rc cr&quot; onclick=&quot;td('d2c')&quot;><div class=&quot;ra&quot;>إظهار شفوي</div><div class=&quot;rn&quot;>الإظهار الشفوي</div><div class=&quot;re&quot;>باقي الحروف</div></div>
+  </div>
+  <div id=&quot;d2a&quot; class=&quot;dp&quot;><button class=&quot;cbtn&quot; onclick=&quot;cd('d2a')&quot;>✕</button>
+    <div class=&quot;dph&quot;>الإدغام الشفوي</div>
+    <div class=&quot;dpb&quot;><strong>التعريف:</strong> إدغام الميم الساكنة في ميم متحركة، فتصيران ميماً مشددة مع الغنة.</div>
+    <div class=&quot;ex&quot;><div class=&quot;exl&quot;>كَم مِن فِئَة</div><div class=&quot;exa&quot;>كَ<span class=&quot;hi&quot;>مْ مِ</span>ن ← كَ<span class=&quot;hi&quot;>مِّ</span>ن</div></div>
+  </div>
+  <div id=&quot;d2b&quot; class=&quot;dp&quot;><button class=&quot;cbtn&quot; onclick=&quot;cd('d2b')&quot;>✕</button>
+    <div class=&quot;dph&quot;>الإخفاء الشفوي</div>
+    <div class=&quot;dpb&quot;><strong>التعريف:</strong> إخفاء الميم الساكنة عند الباء مع الغنة. كلا الحرفين مخرجه الشفتان.</div>
+    <div class=&quot;ex&quot;><div class=&quot;exl&quot;>تَرميهم بِحجارة</div><div class=&quot;exa&quot;>تَرميهِ<span class=&quot;hk&quot;>مْ بِ</span>حجارة</div></div>
+    <div class=&quot;tip&quot;>يجب انطباق الشفتين انطباقاً ناقصاً مع الغنة.</div>
+  </div>
+  <div id=&quot;d2c&quot; class=&quot;dp&quot;><button class=&quot;cbtn&quot; onclick=&quot;cd('d2c')&quot;>✕</button>
+    <div class=&quot;dph&quot;>الإظهار الشفوي</div>
+    <div class=&quot;dpb&quot;><strong>التعريف:</strong> إظهار الميم الساكنة إذا جاء بعدها أي حرف غير الميم والباء (26 حرفاً).</div>
+    <div class=&quot;ex&quot;><div class=&quot;exl&quot;>لهم ما يشاؤون</div><div class=&quot;exa&quot;>لَهُ<span style=&quot;color:#8B1A1A;font-weight:700;&quot;>مْ</span> ما يَشاؤون</div></div>
+  </div>
+</div>
+
+<!-- ============================== S3: MADD ============================== -->
+<div id=&quot;s3&quot; class=&quot;sec&quot;>
+  <div class=&quot;stitle&quot;>أحكام المد</div>
+  <div class=&quot;vid-box&quot;>
+    <div class=&quot;vid-box-header&quot;><span class=&quot;vid-mic&quot;>🎙️</span>
+      <div><div class=&quot;vid-box-title&quot;>أحكام المد</div><div class=&quot;vid-box-sub&quot;>د. أيمن سويد — شرح التجويد المصور</div></div>
+    </div>
+    <div class=&quot;vid-list&quot;>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=3tL5YYdjnTw&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/3tL5YYdjnTw/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>الحلقة 27</div><div class=&quot;vid-name&quot;>المدود — تعريف المد وحروفه</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=d_W1cbLbwM0&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/d_W1cbLbwM0/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>الحلقة 29</div><div class=&quot;vid-name&quot;>المد الطبيعي — تفصيل وأمثلة</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+    </div>
+  </div>
+  <table class=&quot;tbl&quot; style=&quot;margin-bottom:1rem;&quot;>
+    <tr><th>نوع المد</th><th>الشرط</th><th>المقدار</th><th>مثال</th></tr>
+    <tr><td><strong>الطبيعي</strong></td><td>حرف مد بلا همزة ولا سكون</td><td>حركتان</td><td class=&quot;ar&quot;><span class=&quot;hm&quot;>قَا</span>لَ</td></tr>
+    <tr><td><strong>المتصل الواجب</strong></td><td>حرف مد + همزة في كلمة واحدة</td><td>4-5 حركات</td><td class=&quot;ar&quot;>جَ<span class=&quot;hm&quot;>اءَ</span></td></tr>
+    <tr><td><strong>المنفصل الجائز</strong></td><td>حرف مد + همزة في كلمتين</td><td>2-5 حركات</td><td class=&quot;ar&quot;>يَ<span class=&quot;hm&quot;>ا أَ</span>يُّها</td></tr>
+    <tr><td><strong>العارض للسكون</strong></td><td>حرف مد + وقف</td><td>2-4-6</td><td class=&quot;ar&quot;>نَستَع<span class=&quot;hm&quot;>ينْ</span></td></tr>
+    <tr><td><strong>مد اللين</strong></td><td>و/ي ساكنة مفتوح ما قبلها + وقف</td><td>2-4-6</td><td class=&quot;ar&quot;>خَ<span class=&quot;hm&quot;>وْ</span>فْ</td></tr>
+    <tr><td><strong>مد البدل</strong></td><td>همزة فمد</td><td>حركتان</td><td class=&quot;ar&quot;><span class=&quot;hm&quot;>آ</span>مَنُوا</td></tr>
+    <tr><td><strong>اللازم الكلمي</strong></td><td>حرف مد + سكون أصلي</td><td>6 حركات</td><td class=&quot;ar&quot;>الضَّ<span class=&quot;hm&quot;>الِّ</span>ين</td></tr>
+    <tr><td><strong>اللازم الحرفي</strong></td><td>فواتح سور ذات المد</td><td>6 حركات</td><td class=&quot;ar&quot;><span class=&quot;hm&quot;>الم</span> — <span class=&quot;hm&quot;>كهيعص</span></td></tr>
+    <tr><td><strong>الصلة الكبرى</strong></td><td>هاء الضمير + همزة بعدها</td><td>4-5 حركات</td><td class=&quot;ar&quot;>عِندَ<span class=&quot;hm&quot;>هُو</span> اللهُ</td></tr>
+    <tr><td><strong>الصلة الصغرى</strong></td><td>هاء الضمير بلا همزة بعدها</td><td>حركتان</td><td class=&quot;ar&quot;>إِنَّ<span class=&quot;hm&quot;>هُو</span> كَانَ</td></tr>
+  </table>
+  <div class=&quot;tip&quot;>كلما زاد سبب المد (الهمزة أو السكون)، زاد مقداره.</div>
+</div>
+
+<!-- ============================== S4: QALQALA ============================== -->
+<div id=&quot;s4&quot; class=&quot;sec&quot;>
+  <div class=&quot;stitle&quot;>القلقلة</div>
+  <div class=&quot;vid-box&quot;>
+    <div class=&quot;vid-box-header&quot;><span class=&quot;vid-mic&quot;>🎙️</span>
+      <div><div class=&quot;vid-box-title&quot;>القلقلة</div><div class=&quot;vid-box-sub&quot;>د. أيمن سويد</div></div>
+    </div>
+    <div class=&quot;vid-list&quot;>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=lC2afclUw4w&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/lC2afclUw4w/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>دقائق في التجويد</div><div class=&quot;vid-name&quot;>القلقلة — تعريف وأمثلة تطبيقية</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=KgotHP9a7-o&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/KgotHP9a7-o/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>الحلقة 13</div><div class=&quot;vid-name&quot;>باب صفات الحروف — القلقلة</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+    </div>
+  </div>
+  <div class=&quot;card&quot;><div class=&quot;ctitle&quot;>التعريف والحروف</div>
+  <div class=&quot;cbody&quot;>القلقلة: اضطراب الصوت عند النطق بالحرف الساكن حتى يُسمع له نبرة قوية.<br><br>
+  <strong>حروفها — قَطْبُ جَدٍّ:</strong>
+  <span style=&quot;font-family:'Amiri Quran';font-size:2.6rem;color:var(--green);display:block;text-align:center;padding:.5rem;letter-spacing:.6rem;&quot;>ق &amp;nbsp; ط &amp;nbsp; ب &amp;nbsp; ج &amp;nbsp; د</span></div></div>
+  <table class=&quot;tbl&quot; style=&quot;margin-bottom:1rem;&quot;>
+    <tr><th>الدرجة</th><th>الحالة</th><th>الشدة</th><th>مثال</th></tr>
+    <tr><td><strong>الصغرى</strong></td><td>ساكن في وسط الكلمة</td><td>خفيفة</td><td class=&quot;ar&quot;>يَ<span class=&quot;hq&quot;>قْ</span>طَع</td></tr>
+    <tr><td><strong>الكبرى</strong></td><td>ساكن عند الوقف</td><td>متوسطة</td><td class=&quot;ar&quot;>الفَلَ<span class=&quot;hq&quot;>قْ</span></td></tr>
+    <tr><td><strong>الأكبر</strong></td><td>مشدد عند الوقف</td><td>قوية جداً</td><td class=&quot;ar&quot;>الحَ<span class=&quot;hq&quot;>قّْ</span></td></tr>
+  </table>
+</div>
+
+<!-- ============================== S5: TAFKHIM ============================== -->
+<div id=&quot;s5&quot; class=&quot;sec&quot;>
+  <div class=&quot;stitle&quot;>التفخيم والترقيق</div>
+  <div class=&quot;vid-box&quot;>
+    <div class=&quot;vid-box-header&quot;><span class=&quot;vid-mic&quot;>🎙️</span>
+      <div><div class=&quot;vid-box-title&quot;>التفخيم والترقيق — اللام والراء</div><div class=&quot;vid-box-sub&quot;>د. أيمن سويد — الحلقة 11</div></div>
+    </div>
+    <div class=&quot;vid-list&quot;>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=MTkmsbjK0Tc&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/MTkmsbjK0Tc/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>الحلقة 11</div><div class=&quot;vid-name&quot;>صفات الحروف — حكم الألف واللام والراء</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+    </div>
+  </div>
+  <table class=&quot;tbl&quot; style=&quot;margin-bottom:1rem;&quot;>
+    <tr><th>النوع</th><th>الحروف</th><th>الحكم</th></tr>
+    <tr><td><strong>حروف الاستعلاء السبعة</strong></td><td class=&quot;ar&quot; style=&quot;font-size:1.2rem;color:#8B1A1A;&quot;>خ ص ض غ ط ق ظ</td><td>دائماً مفخمة</td></tr>
+    <tr><td><strong>لام الجلالة بعد فتح/ضم</strong></td><td class=&quot;ar&quot;>اللّٰه</td><td>مفخمة — قَالَ اللهُ</td></tr>
+    <tr><td><strong>لام الجلالة بعد كسر</strong></td><td class=&quot;ar&quot;>اللّٰه</td><td>مرققة — بِسمِ الله</td></tr>
+    <tr><td><strong>باقي الحروف (21)</strong></td><td>21 حرفاً</td><td>دائماً مرققة</td></tr>
+  </table>
+  <div class=&quot;card&quot;><div class=&quot;ctitle&quot;>أحكام الراء</div>
+  <div class=&quot;cbody&quot;><strong>تُفخَّم في:</strong> الفتح — الضم — السكون بعد فتح أو ضم — السكون بعد كسر عارض — السكون قبل حرف استعلاء — الوقف بعد فتح أو ضم.<br><br>
+  <strong>تُرقَّق في:</strong> الكسر — السكون بعد كسر أصلي — الوقف بعد كسر أو ياء ساكنة.</div></div>
+</div>
+
+<!-- ============================== S6: SIFAT ============================== -->
+<div id=&quot;s6&quot; class=&quot;sec&quot;>
+  <div class=&quot;stitle&quot;>صفات الحروف — 17 صفة</div>
+  <div class=&quot;vid-box&quot;>
+    <div class=&quot;vid-box-header&quot;><span class=&quot;vid-mic&quot;>🎙️</span>
+      <div><div class=&quot;vid-box-title&quot;>صفات الحروف</div><div class=&quot;vid-box-sub&quot;>د. أيمن سويد — دورة التجويد المصور</div></div>
+    </div>
+    <div class=&quot;vid-list&quot;>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=VAMMlKq59jw&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/VAMMlKq59jw/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>دورة التجويد المصور</div><div class=&quot;vid-name&quot;>مخارج الحروف والصفات — الجزء الرابع</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=9u6naFV6Uf0&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/9u6naFV6Uf0/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>طبعة جديدة</div><div class=&quot;vid-name&quot;>التجويد المصور — عرض شامل للكتاب</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+    </div>
+  </div>
+  <div class=&quot;card&quot;><div class=&quot;ctitle&quot;>تعريف الصفة وأقسامها</div>
+  <div class=&quot;cbody&quot;>الصفة: حالة تعرض للحرف عند نطقه.<br>① <strong>ذات الضد (5 أزواج = 10 صفات)</strong> &amp;nbsp; ② <strong>لا ضد لها (7 صفات)</strong></div></div>
+
+  <div style=&quot;font-family:'Amiri';font-size:1.1rem;font-weight:700;margin:1rem 0 .6rem;border-right:3px solid var(--gold);padding-right:.5rem;&quot;>أولاً: الصفات ذات الأضداد</div>
+  <div class=&quot;sif-grid&quot;>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الجهر</span><span class=&quot;sc-opp&quot;>↔ الهمس</span></div><div class=&quot;sc-ar&quot;>جهر</div><div class=&quot;sc-body&quot;>انحباس جريان النفس عند النطق.</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--blue);&quot;>ع ز ذ م و ب ج ي ر ض ل ن ق غ د ظ أ</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الهمس</span><span class=&quot;sc-opp&quot;>↔ الجهر</span></div><div class=&quot;sc-ar&quot;>همس</div><div class=&quot;sc-body&quot;>جريان النفس عند النطق. &quot;فَحَثَّهُ شَخصٌ سَكَتَ&quot;</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--teal);&quot;>ف ح ث هـ ش خ ص س ك ت</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الشدة</span><span class=&quot;sc-opp&quot;>↔ الرخاوة</span></div><div class=&quot;sc-ar&quot;>شدة</div><div class=&quot;sc-body&quot;>انحباس جريان الصوت. &quot;أَجِدُ قِطٍّ بَكَتْ&quot;</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--red);&quot;>أ ج د ق ط ب ك ت</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الرخاوة</span><span class=&quot;sc-opp&quot;>↔ الشدة</span></div><div class=&quot;sc-ar&quot;>رخاوة</div><div class=&quot;sc-body&quot;>جريان الصوت عند النطق.</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--green);&quot;>خ ذ غ ث ح ظ ف ض ش و ص ز ي س هـ ع</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>التوسط</span><span class=&quot;sc-opp&quot;>بين الشدة والرخاوة</span></div><div class=&quot;sc-ar&quot;>بينية</div><div class=&quot;sc-body&quot;>لا انحباس تام ولا جريان تام. &quot;لِنْ عُمَرَ&quot;</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--purple);&quot;>ل ن ع م ر</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الاستعلاء</span><span class=&quot;sc-opp&quot;>↔ الاستفال</span></div><div class=&quot;sc-ar&quot;>استعلاء</div><div class=&quot;sc-body&quot;>ارتفاع اللسان إلى الحنك الأعلى.</div><div class=&quot;sc-letters&quot; style=&quot;color:#8B1A1A;&quot;>خ ص ض غ ط ق ظ</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الاستفال</span><span class=&quot;sc-opp&quot;>↔ الاستعلاء</span></div><div class=&quot;sc-ar&quot;>استفال</div><div class=&quot;sc-body&quot;>انخفاض اللسان إلى قاع الفم.</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--teal);&quot;>22 حرفاً</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الإطباق</span><span class=&quot;sc-opp&quot;>↔ الانفتاح</span></div><div class=&quot;sc-ar&quot;>إطباق</div><div class=&quot;sc-body&quot;>تلاقي اللسان والحنك الأعلى — أقوى صفات التفخيم.</div><div class=&quot;sc-letters&quot; style=&quot;color:#8B1A1A;&quot;>ص ض ط ظ</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الانفتاح</span><span class=&quot;sc-opp&quot;>↔ الإطباق</span></div><div class=&quot;sc-ar&quot;>انفتاح</div><div class=&quot;sc-body&quot;>انفتاح ما بين اللسان والحنك — 24 حرفاً.</div><div class=&quot;sc-letters&quot;>24 حرفاً</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الإذلاق</span><span class=&quot;sc-opp&quot;>↔ الإصمات</span></div><div class=&quot;sc-ar&quot;>إذلاق</div><div class=&quot;sc-body&quot;>سهولة النطق. &quot;فَرَّ مِن لُبٍّ&quot;</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--green);&quot;>ف ر م ن ل ب</div></div>
+  </div>
+
+  <div style=&quot;font-family:'Amiri';font-size:1.1rem;font-weight:700;margin:1rem 0 .6rem;border-right:3px solid var(--gold);padding-right:.5rem;&quot;>ثانياً: الصفات التي لا ضد لها</div>
+  <div class=&quot;sif-grid&quot;>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الصفير</span></div><div class=&quot;sc-ar&quot;>صفير</div><div class=&quot;sc-body&quot;>صوت حاد يشبه صفير الطائر.</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--blue);&quot;>ص ز س</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>القلقلة</span></div><div class=&quot;sc-ar&quot;>قلقلة</div><div class=&quot;sc-body&quot;>اضطراب الصوت عند سكون الحرف.</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--green);&quot;>ق ط ب ج د</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>اللين</span></div><div class=&quot;sc-ar&quot;>لين</div><div class=&quot;sc-body&quot;>سهولة خروج الحرف دون كلفة.</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--purple);&quot;>و ي (ساكنتان مفتوح ما قبلهما)</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الانحراف</span></div><div class=&quot;sc-ar&quot;>انحراف</div><div class=&quot;sc-body&quot;>ميل الصوت لجهة أخرى.</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--teal);&quot;>ل ر</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>التكرير</span></div><div class=&quot;sc-ar&quot;>تكرير</div><div class=&quot;sc-body&quot;>ارتعاد طرف اللسان — يجب إخفاؤه.</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--red);&quot;>ر فقط</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>التفشي</span></div><div class=&quot;sc-ar&quot;>تفشي</div><div class=&quot;sc-body&quot;>انتشار الهواء في الفم عند النطق.</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--orange);&quot;>ش فقط</div></div>
+    <div class=&quot;sif-card&quot;><div class=&quot;sc-top&quot;><span class=&quot;sc-name&quot;>الاستطالة</span></div><div class=&quot;sc-ar&quot;>استطالة</div><div class=&quot;sc-body&quot;>امتداد الصوت في مخرج الحرف.</div><div class=&quot;sc-letters&quot; style=&quot;color:var(--purple);&quot;>ض فقط</div></div>
+  </div>
+  <div class=&quot;card&quot;><div class=&quot;ctitle&quot;>أقوى الحروف وأضعفها</div>
+  <div class=&quot;cbody&quot;><strong>أقوى الحروف:</strong> الطاء (ط) — جهر + شدة + استعلاء + إطباق + إذلاق.<br>
+  <strong>أضعف الحروف:</strong> الهاء (هـ) — همس + رخاوة + استفال + انفتاح + إصمات.</div></div>
+</div>
+
+<!-- ============================== S7: MAKHAARIJ ============================== -->
+<div id=&quot;s7&quot; class=&quot;sec&quot;>
+  <div class=&quot;stitle&quot;>مخارج الحروف — 17 مخرجاً</div>
+  <div class=&quot;vid-box&quot;>
+    <div class=&quot;vid-box-header&quot;><span class=&quot;vid-mic&quot;>🎙️</span>
+      <div><div class=&quot;vid-box-title&quot;>مخارج الحروف</div><div class=&quot;vid-box-sub&quot;>د. أيمن سويد — شرح تفصيلي</div></div>
+    </div>
+    <div class=&quot;vid-list&quot;>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=Es_a0IGHofc&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/Es_a0IGHofc/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>الحلقة 3</div><div class=&quot;vid-name&quot;>مخرج الجوف — حروف المد</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=2BFpfzbBBVo&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/2BFpfzbBBVo/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>الحلقة 4</div><div class=&quot;vid-name&quot;>مخرج الحلق — ء هـ ع ح غ خ</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=vwaWWcV0Z5M&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/vwaWWcV0Z5M/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>الحلقة 5</div><div class=&quot;vid-name&quot;>مخرج اللسان — 18 حرفاً</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+      <a class=&quot;vid-item&quot; href=&quot;https://www.youtube.com/watch?v=GLQ4oq5oCBs&quot; target=&quot;_blank&quot;>
+        <div class=&quot;vid-thumb&quot;><img src=&quot;https://img.youtube.com/vi/GLQ4oq5oCBs/mqdefault.jpg&quot; alt=&quot;&quot;><div class=&quot;vid-thumb-overlay&quot;><div class=&quot;play-btn&quot;></div></div></div>
+        <div class=&quot;vid-info&quot;><div class=&quot;vid-ep&quot;>دورة التجويد المصور</div><div class=&quot;vid-name&quot;>مخارج الحروف والصفات — الجزء الأول</div></div>
+        <div class=&quot;vid-arrow&quot;>←</div>
+      </a>
+    </div>
+  </div>
+  <div class=&quot;mk-grid&quot;>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>🫁</div><div class=&quot;mk-t&quot;>الجوف</div><div class=&quot;mk-l&quot;>ا و ي</div><div class=&quot;mk-s&quot;>حروف المد</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>🗣️</div><div class=&quot;mk-t&quot;>أقصى الحلق</div><div class=&quot;mk-l&quot;>ء هـ</div><div class=&quot;mk-s&quot;>الهمزة والهاء</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>🗣️</div><div class=&quot;mk-t&quot;>وسط الحلق</div><div class=&quot;mk-l&quot;>ع ح</div><div class=&quot;mk-s&quot;>العين والحاء</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>🗣️</div><div class=&quot;mk-t&quot;>أدنى الحلق</div><div class=&quot;mk-l&quot;>غ خ</div><div class=&quot;mk-s&quot;>الغين والخاء</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>👅</div><div class=&quot;mk-t&quot;>أقصى اللسان</div><div class=&quot;mk-l&quot;>ق ك</div><div class=&quot;mk-s&quot;>القاف والكاف</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>👅</div><div class=&quot;mk-t&quot;>وسط اللسان</div><div class=&quot;mk-l&quot;>ج ش ي</div><div class=&quot;mk-s&quot;>الجيم والشين والياء</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>👅</div><div class=&quot;mk-t&quot;>اللسان + الأضراس</div><div class=&quot;mk-l&quot;>ض</div><div class=&quot;mk-s&quot;>أصعب الحروف</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>👅</div><div class=&quot;mk-t&quot;>حافة اللسان</div><div class=&quot;mk-l&quot;>ل</div><div class=&quot;mk-s&quot;>اللام</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>👅</div><div class=&quot;mk-t&quot;>طرف اللسان</div><div class=&quot;mk-l&quot;>ن</div><div class=&quot;mk-s&quot;>النون</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>👅</div><div class=&quot;mk-t&quot;>ظهر طرف اللسان</div><div class=&quot;mk-l&quot;>ر</div><div class=&quot;mk-s&quot;>الراء</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>👅</div><div class=&quot;mk-t&quot;>رأس اللسان + الثنايا</div><div class=&quot;mk-l&quot;>ط د ت</div><div class=&quot;mk-s&quot;>النطعية</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>👅</div><div class=&quot;mk-t&quot;>طرف اللسان + أصول الثنايا</div><div class=&quot;mk-l&quot;>ص ز س</div><div class=&quot;mk-s&quot;>الأسلية — الصفير</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>👅</div><div class=&quot;mk-t&quot;>طرف اللسان + أطراف الثنايا</div><div class=&quot;mk-l&quot;>ظ ذ ث</div><div class=&quot;mk-s&quot;>اللثوية</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>💋</div><div class=&quot;mk-t&quot;>باطن الشفة + الثنايا</div><div class=&quot;mk-l&quot;>ف</div><div class=&quot;mk-s&quot;>الفاء</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>💋</div><div class=&quot;mk-t&quot;>الشفتان معاً</div><div class=&quot;mk-l&quot;>ب م و</div><div class=&quot;mk-s&quot;>الشفويات</div></div>
+    <div class=&quot;mk-c&quot;><div class=&quot;mk-ic&quot;>👃</div><div class=&quot;mk-t&quot;>الخيشوم</div><div class=&quot;mk-l&quot;>غنة</div><div class=&quot;mk-s&quot;>الغنة في ن م</div></div>
+  </div>
+</div>
+
+<!-- ============================== S8: WAQF ============================== -->
+<div id=&quot;s8&quot; class=&quot;sec&quot;>
+  <div class=&quot;stitle&quot;>الوقف والابتداء</div>
+  <div class=&quot;card&quot;><div class=&quot;ctitle&quot;>تعريف الوقف</div>
+  <div class=&quot;cbody&quot;>الوقف: قطع الصوت عن الكلمة زمناً يُتنفس فيه بنية استئناف القراءة.</div></div>
+  <table class=&quot;tbl&quot; style=&quot;margin-bottom:1rem;&quot;>
+    <tr><th>النوع</th><th>الرمز</th><th>المعنى</th><th>الحكم</th></tr>
+    <tr><td><strong>التام</strong></td><td class=&quot;ar&quot; style=&quot;color:var(--green);font-size:1.3rem;&quot;>ط / قلى</td><td>تمّ الكلام معنىً وإعراباً</td><td>الوقف أولى</td></tr>
+    <tr><td><strong>الكافي</strong></td><td class=&quot;ar&quot; style=&quot;color:var(--blue);font-size:1.3rem;&quot;>ج</td><td>يصح الوقف والوصل</td><td>الوقف أحسن</td></tr>
+    <tr><td><strong>الحسن</strong></td><td class=&quot;ar&quot; style=&quot;color:var(--teal);font-size:1.3rem;&quot;>ز / صلى</td><td>الوصل أولى</td><td>الوصل أحسن</td></tr>
+    <tr><td><strong>القبيح</strong></td><td class=&quot;ar&quot; style=&quot;color:var(--red);font-size:1.3rem;&quot;>لا</td><td>يُحيل المعنى</td><td>ممنوع إلا اضطراراً</td></tr>
+    <tr><td><strong>المتعانق</strong></td><td class=&quot;ar&quot; style=&quot;color:var(--purple);font-size:1.3rem;&quot;>∴ ∴</td><td>وقفان متعانقان</td><td>يُوقف على أحدهما</td></tr>
+  </table>
+  <div class=&quot;card&quot;><div class=&quot;ctitle&quot;>أحكام الوقف على أواخر الكلمات</div>
+  <div class=&quot;cbody&quot;>① المتحرك: يُوقف بالسكون &amp;nbsp; ② المنوّن بالفتح: يُوقف بألف &amp;nbsp; ③ التاء المربوطة: تصير هاء &amp;nbsp; ④ الهاء الضمير: بلا صلة &amp;nbsp; ⑤ المشدد: يُوقف بتشديد</div></div>
+</div>
+
+<!-- ============================== S9: LAAM ============================== -->
+<div id=&quot;s9&quot; class=&quot;sec&quot;>
+  <div class=&quot;stitle&quot;>أحكام اللام والراء</div>
+  <div class=&quot;card&quot;><div class=&quot;ctitle&quot;>اللام الشمسية واللام القمرية</div>
+  <div class=&quot;cbody&quot;>
+    <strong>الشمسية (14):</strong> <span style=&quot;font-family:'Amiri Quran';font-size:1.3rem;color:var(--red);&quot;>ت ث د ذ ر ز س ش ص ض ط ظ ل ن</span><br>مثال: الشَّمس — الرَّحمن — التَّوبة<br><br>
+    <strong>القمرية (14):</strong> <span style=&quot;font-family:'Amiri Quran';font-size:1.3rem;color:var(--blue);&quot;>أ ب ج ح خ ع غ ف ق ك م و هـ ي</span><br>مثال: القمر — الكتاب — العالَم
+  </div></div>
+  <div class=&quot;card&quot; style=&quot;margin-top:.75rem;&quot;><div class=&quot;ctitle&quot;>لام لفظ الجلالة</div>
+  <div class=&quot;cbody&quot;><strong>تفخيم:</strong> بعد فتح أو ضم — قَالَ اللهُ<br><strong>ترقيق:</strong> بعد كسر — بِسمِ الله</div></div>
+</div>
+
+<!-- ============================== S10: HAMZ ============================== -->
+<div id=&quot;s10&quot; class=&quot;sec&quot;>
+  <div class=&quot;stitle&quot;>الهمز والتسهيل</div>
+  <div class=&quot;card&quot;><div class=&quot;ctitle&quot;>أنواع الهمز</div>
+  <div class=&quot;cbody&quot;>
+    <strong>① همزة القطع:</strong> تُثبت في الوصل والابتداء — أَكرَم — إِبراهيم<br>
+    <strong>② همزة الوصل:</strong> تُثبت ابتداءً وتُحذف وصلاً — ٱلله — ٱقرأ
+  </div></div>
+  <div class=&quot;card&quot; style=&quot;margin-top:.75rem;&quot;><div class=&quot;ctitle&quot;>الغنة</div>
+  <div class=&quot;cbody&quot;>الغنة: صوت أغنّ من الخيشوم — لازمة للنون والميم — مقدارها حركتان.<br><br>
+  ① أكملها: في الإدغام بغنة والإخفاء والإقلاب<br>
+  ② أدناها: في الإظهار<br>
+  ③ متوسطة: في الإدغام الشفوي وإظهار الميم</div></div>
+</div>
+
+<!-- ============================== EXERCISES ============================== -->
+<div id=&quot;sex&quot; class=&quot;sec&quot;>
+  <div class=&quot;stitle&quot;>📝 التمارين التفاعلية</div>
+  <div class=&quot;ex-tabs&quot;>
+    <button class=&quot;xtab on&quot; onclick=&quot;xt('tx1',this)&quot;>اختيار متعدد — مستوى أول</button>
+    <button class=&quot;xtab&quot; onclick=&quot;xt('tx2',this)&quot;>اختيار متعدد — مستوى ثانٍ</button>
+    <button class=&quot;xtab&quot; onclick=&quot;xt('tx3',this)&quot;>تمييز حكم الآية</button>
+    <button class=&quot;xtab&quot; onclick=&quot;xt('tx4',this)&quot;>مطابقة الصفات</button>
+    <button class=&quot;xtab&quot; onclick=&quot;xt('tx5',this)&quot;>تحديد المخارج</button>
+  </div>
+  <div id=&quot;tx1&quot; class=&quot;xsec on&quot;>
+    <div class=&quot;score-row&quot;><span class=&quot;score-box&quot; id=&quot;sc1&quot;>0 / 0</span><div class=&quot;prog-bar&quot;><div class=&quot;prog-fill&quot; id=&quot;pf1&quot; style=&quot;width:0%;&quot;></div></div><button class=&quot;btn btn-o&quot; onclick=&quot;resetEx(1)&quot;>إعادة</button></div>
+    <div id=&quot;ex1-container&quot;></div>
+  </div>
+  <div id=&quot;tx2&quot; class=&quot;xsec&quot;>
+    <div class=&quot;score-row&quot;><span class=&quot;score-box&quot; id=&quot;sc2&quot;>0 / 0</span><div class=&quot;prog-bar&quot;><div class=&quot;prog-fill&quot; id=&quot;pf2&quot; style=&quot;width:0%;&quot;></div></div><button class=&quot;btn btn-o&quot; onclick=&quot;resetEx(2)&quot;>إعادة</button></div>
+    <div id=&quot;ex2-container&quot;></div>
+  </div>
+  <div id=&quot;tx3&quot; class=&quot;xsec&quot;>
+    <div class=&quot;score-row&quot;><span class=&quot;score-box&quot; id=&quot;sc3&quot;>0 / 0</span><div class=&quot;prog-bar&quot;><div class=&quot;prog-fill&quot; id=&quot;pf3&quot; style=&quot;width:0%;&quot;></div></div><button class=&quot;btn btn-o&quot; onclick=&quot;resetEx(3)&quot;>إعادة</button></div>
+    <div id=&quot;ex3-container&quot;></div>
+  </div>
+  <div id=&quot;tx4&quot; class=&quot;xsec&quot;>
+    <div style=&quot;display:flex;align-items:center;gap:.7rem;margin-bottom:.9rem;&quot;>
+      <span class=&quot;score-box&quot; id=&quot;match-score&quot;>تطابق: 0 / 7</span>
+      <button class=&quot;btn btn-o&quot; onclick=&quot;initMatch()&quot;>إعادة</button>
+      <span id=&quot;match-fb&quot; style=&quot;font-size:.82rem;padding:.35rem .68rem;border-radius:6px;&quot;></span>
+    </div>
+    <div class=&quot;match-wrap&quot;>
+      <div class=&quot;match-col&quot;><h4>الصفة</h4><div id=&quot;match-left&quot;></div></div>
+      <div class=&quot;match-col&quot;><h4>وصفها</h4><div id=&quot;match-right&quot;></div></div>
+    </div>
+  </div>
+  <div id=&quot;tx5&quot; class=&quot;xsec&quot;>
+    <div class=&quot;score-row&quot;><span class=&quot;score-box&quot; id=&quot;sc5&quot;>0 / 0</span><div class=&quot;prog-bar&quot;><div class=&quot;prog-fill&quot; id=&quot;pf5&quot; style=&quot;width:0%;&quot;></div></div><button class=&quot;btn btn-o&quot; onclick=&quot;resetEx(5)&quot;>إعادة</button></div>
+    <div id=&quot;ex5-container&quot;></div>
+  </div>
+</div>
+
+</div>
+
+<script>
+function show(id,btn){
+  document.querySelectorAll('.sec').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  if(btn){document.querySelectorAll('.nb').forEach(b=>b.classList.remove('on'));btn.classList.add('on');}
+  if(id==='sex') initAllEx();
+}
+function td(id){
+  const el=document.getElementById(id),was=el.classList.contains('on');
+  document.querySelectorAll('.dp').forEach(d=>d.classList.remove('on'));
+  if(!was) el.classList.add('on');
+}
+function cd(id){document.getElementById(id).classList.remove('on');}
+function xt(id,btn){
+  document.querySelectorAll('.xsec').forEach(s=>s.classList.remove('on'));
+  document.getElementById(id).classList.add('on');
+  document.querySelectorAll('.xtab').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+}
+
+const Q1=[
+  {q:'ما حكم النون الساكنة قبل حرف الهاء؟',opts:['إدغام','إظهار','إخفاء','إقلاب'],a:1,e:'الهاء من حروف الإظهار الحلقي الستة.'},
+  {q:'ما حكم النون الساكنة قبل حرف الباء؟',opts:['إظهار','إدغام','إخفاء','إقلاب'],a:3,e:'النون الساكنة + الباء = إقلاب.'},
+  {q:'حروف القلقلة الخمسة مجموعة في...',opts:['سقط بجد','قطب جد','صف ذا ثنا','يرملون'],a:1,e:'ق ط ب ج د — &quot;قطب جد&quot;.'},
+  {q:'مقدار المد الطبيعي...',opts:['حركة واحدة','حركتان','أربع حركات','ست حركات'],a:1,e:'المد الطبيعي مقداره حركتان دائماً.'},
+  {q:'الميم الساكنة قبل الباء حكمها...',opts:['إدغام شفوي','إظهار شفوي','إخفاء شفوي','قلقلة'],a:2,e:'الميم + الباء = إخفاء شفوي مع الغنة.'},
+  {q:'عدد حروف الإخفاء الحقيقي...',opts:['6','10','15','22'],a:2,e:'حروف الإخفاء الحقيقي 15 حرفاً.'},
+  {q:'اللام الشمسية تُدغم في...',opts:['14 حرفاً','15 حرفاً','6 حروف','28 حرفاً'],a:0,e:'اللام الشمسية تُدغم في 14 حرفاً.'},
+  {q:'مقدار المد اللازم...',opts:['حركتان','4 حركات','5 حركات','6 حركات'],a:3,e:'المد اللازم مقداره 6 حركات وجوباً.'},
+  {q:'الرمز (لا) في المصحف يدل على...',opts:['وقف تام','وقف كافٍ','وقف حسن','وقف قبيح'],a:3,e:'الرمز (لا) = الوقف القبيح.'},
+  {q:'الصفة التي تختص بحرف الراء وحده...',opts:['الصفير','القلقلة','التكرير','الاستطالة'],a:2,e:'التكرير صفة تختص بحرف الراء وحده.'},
+];
+const Q2=[
+  {q:'في قوله تعالى: مِنْ مَاءٍ — ما حكم النون؟',opts:['إظهار','إدغام بغنة','إدغام بلا غنة','إخفاء'],a:1,e:'الميم من حروف يرملون — إدغام بغنة.'},
+  {q:'في (عَنْ كَثير) — حكم النون...',opts:['إظهار','إدغام','إقلاب','إخفاء'],a:3,e:'الكاف من حروف الإخفاء.'},
+  {q:'درجة القلقلة في (الحَقّ) عند الوقف...',opts:['الصغرى','الكبرى','الأكبر','لا قلقلة'],a:2,e:'حرف مشدد عند الوقف = القلقلة الأكبر.'},
+  {q:'نوع المد في كلمة (السَّمَاءَ)؟',opts:['مد طبيعي','مد متصل','مد منفصل','مد لازم'],a:1,e:'حرف مد + همزة في كلمة واحدة = مد متصل واجب.'},
+  {q:'أيّ هذه الحروف يجمع الجهر والشدة والاستعلاء والإطباق؟',opts:['الكاف','القاف','الطاء','الجيم'],a:2,e:'الطاء تجمع: جهر + شدة + استعلاء + إطباق + إذلاق.'},
+  {q:'همزة الوصل تُثبت...',opts:['في الوصل فقط','في الابتداء فقط','كليهما','لا تُثبت'],a:1,e:'همزة الوصل تُثبت في الابتداء وتُحذف في الوصل.'},
+  {q:'حكم الراء في كلمة (فِرعَون)؟',opts:['تفخيم','ترقيق','يجوز الوجهان','لا حكم'],a:1,e:'راء ساكنة بعد كسر أصلي = ترقيق.'},
+  {q:'مخرج حروف الصفير (ص ز س)...',opts:['الحلق','اللثة','اللسان مع أصول الثنايا','الشفتان'],a:2,e:'الأسلية: طرف اللسان مع أصول الثنايا السفلى.'},
+  {q:'الغنة مقدارها...',opts:['حركة','حركتان','ثلاث','أربع'],a:1,e:'الغنة مقدارها حركتان.'},
+  {q:'في (أَنْ بُورِكَ) ما الحكم؟',opts:['إظهار','إدغام بغنة','إقلاب','إخفاء'],a:2,e:'نون ساكنة + باء = إقلاب.'},
+];
+const Q3=[
+  {q:'حدِّد حكم النون في: مِنْ بَعْدِ مَا',opts:['إظهار','إدغام','إقلاب','إخفاء'],a:2,e:'نون ساكنة + باء = إقلاب.'},
+  {q:'ما الحكم في: يَنْهَرْهُمَا؟',opts:['إظهار','إدغام','إخفاء','إقلاب'],a:0,e:'الهاء من حروف الإظهار الحلقي.'},
+  {q:'نوع المد في: وَالسَّمَاءَ بَنَيْنَاهَا',opts:['مد طبيعي','مد متصل','مد منفصل','مد لازم'],a:1,e:'ألف مد + همزة في كلمة = مد متصل واجب.'},
+  {q:'حكم الميم في: هُمْ فِيهَا؟',opts:['إدغام شفوي','إخفاء شفوي','إظهار شفوي','قلقلة'],a:2,e:'الميم + الفاء = إظهار شفوي.'},
+  {q:'درجة القلقلة في وسط: يَقْطَعُون',opts:['قلقلة كبرى','قلقلة صغرى','قلقلة أكبر','لا قلقلة'],a:1,e:'حرف قلقلة ساكن في وسط الكلمة = قلقلة صغرى.'},
+  {q:'حكم النون في: مَنْ يَعمَل',opts:['إظهار','إدغام بغنة','إدغام بلا غنة','إخفاء'],a:1,e:'الياء من حروف يرملون ذات الغنة.'},
+  {q:'حكم النون في: مِنْ لَدُنْهُ',opts:['إظهار','إدغام بغنة','إدغام بلا غنة','إخفاء'],a:2,e:'اللام من يرملون — إدغام بلا غنة.'},
+  {q:'حكم النون في: مِنْ دُونِ اللهِ',opts:['إظهار','إدغام','إقلاب','إخفاء'],a:3,e:'الدال من حروف الإخفاء الخمسة عشر.'},
+];
+const Q5=[
+  {q:'مخرج حرف الضاد...',opts:['الحلق','جانب اللسان مع الأضراس','الشفتان','وسط اللسان'],a:1,e:'الضاد: اللسان من جانبه مع الأضراس العليا.'},
+  {q:'مخرج حروف الصفير (ص ز س)...',opts:['الحلق','وسط اللسان','طرف اللسان + أصول الثنايا','الشفتان'],a:2,e:'الأسلية: طرف اللسان مع أصول الثنايا السفلى.'},
+  {q:'حروف (ب م و) مخرجها...',opts:['الحلق','اللسان','الشفتان','الخيشوم'],a:2,e:'الباء والميم والواو شفوية المخرج.'},
+  {q:'الغنة مخرجها...',opts:['الحلق','الخيشوم','اللسان','الشفتان'],a:1,e:'الغنة مخرجها الخيشوم.'},
+  {q:'حروف المد (ا و ي) مخرجها...',opts:['الحلق','الجوف','اللسان','الشفتان'],a:1,e:'حروف المد مخرجها الجوف.'},
+  {q:'مخرج حرف الفاء...',opts:['الشفتان معاً','باطن الشفة السفلى + الثنايا العليا','الحلق','اللسان'],a:1,e:'الفاء: باطن الشفة السفلى مع أطراف الثنايا العليا.'},
+  {q:'مخرج حرف القاف...',opts:['أقصى اللسان مع الحنك','وسط اللسان','طرف اللسان','الحلق'],a:0,e:'القاف: أقصى اللسان مع ما يحاذيه من الحنك الأعلى.'},
+];
+const matchData=[
+  {sifa:'الجهر',desc:'انحباس جريان النفس'},
+  {sifa:'الهمس',desc:'جريان النفس حال النطق'},
+  {sifa:'الشدة',desc:'انحباس جريان الصوت'},
+  {sifa:'الرخاوة',desc:'جريان الصوت حال النطق'},
+  {sifa:'الاستعلاء',desc:'ارتفاع اللسان للحنك'},
+  {sifa:'القلقلة',desc:'اضطراب الصوت عند السكون'},
+  {sifa:'الإطباق',desc:'تلاقي اللسان والحنك الأعلى'},
+];
+
+const state={ex1:{answered:0,correct:0},ex2:{answered:0,correct:0},ex3:{answered:0,correct:0},ex5:{answered:0,correct:0}};
+let matchSel=null,matchScore=0,exInited=false;
+
+function buildMCQ(questions,containerId,exNum){
+  const c=document.getElementById(containerId);c.innerHTML='';
+  questions.forEach((q,i)=>{
+    const d=document.createElement('div');d.className='qbox';
+    d.innerHTML=`<div class=&quot;qnum&quot;>سؤال ${i+1} من ${questions.length}</div>
+      <div class=&quot;qtext&quot;>${q.q}</div>
+      <div class=&quot;opts&quot;>${q.opts.map((o,j)=>`<button class=&quot;opt&quot; data-idx=&quot;${j}&quot; data-qi=&quot;${i}&quot; data-ex=&quot;${exNum}&quot;>${o}</button>`).join('')}</div>
+      <div class=&quot;fb&quot; id=&quot;fb-${exNum}-${i}&quot;></div>`;
+    c.appendChild(d);
+  });
+  c.querySelectorAll('.opt').forEach(b=>{
+    b.addEventListener('click',function(){
+      const qi=+this.dataset.qi,en=+this.dataset.ex,sel=+this.dataset.idx;
+      const box=this.closest('.qbox');
+      if(box.dataset.done) return;
+      box.dataset.done='1';
+      const qs=(en===1?Q1:en===2?Q2:en===3?Q3:Q5);
+      const q=qs[qi],corr=q.a,right=(sel===corr);
+      box.querySelectorAll('.opt').forEach((o,j)=>{
+        if(j===corr) o.classList.add('ok');
+        else if(j===sel) o.classList.add('no');
+        o.classList.add('locked');
+      });
+      const fb=document.getElementById(`fb-${en}-${qi}`);
+      fb.className='fb on '+(right?'ok':'no');
+      fb.textContent=(right?'✅ أحسنت! ':'❌ الصحيح: '+q.opts[corr]+' — ')+q.e;
+      const s=state['ex'+en];s.answered++;if(right)s.correct++;
+      document.getElementById('sc'+en).textContent=s.correct+' / '+s.answered;
+      document.getElementById('pf'+en).style.width=(s.answered/qs.length*100)+'%';
+    });
+  });
+}
+function resetEx(n){
+  state['ex'+n]={answered:0,correct:0};
+  document.getElementById('sc'+n).textContent='0 / 0';
+  document.getElementById('pf'+n).style.width='0%';
+  const m={1:['ex1-container',Q1,1],2:['ex2-container',Q2,2],3:['ex3-container',Q3,3],5:['ex5-container',Q5,5]}[n];
+  buildMCQ(m[1],m[0],m[2]);
+}
+function initAllEx(){
+  if(exInited) return; exInited=true;
+  buildMCQ(Q1,'ex1-container',1);buildMCQ(Q2,'ex2-container',2);
+  buildMCQ(Q3,'ex3-container',3);buildMCQ(Q5,'ex5-container',5);
+  initMatch();
+}
+function initMatch(){
+  matchSel=null;matchScore=0;
+  document.getElementById('match-score').textContent='تطابق: 0 / 7';
+  document.getElementById('match-fb').textContent='';
+  document.getElementById('match-fb').style.cssText='';
+  const left=document.getElementById('match-left'),right=document.getElementById('match-right');
+  left.innerHTML='';right.innerHTML='';
+  [...matchData].sort(()=>Math.random()-.5).forEach(m=>{
+    const b=document.createElement('div');b.className='mitem';b.dataset.sifa=m.sifa;b.dataset.side='left';b.textContent=m.sifa;
+    b.addEventListener('click',matchClick);left.appendChild(b);
+  });
+  [...matchData].sort(()=>Math.random()-.5).forEach(m=>{
+    const b=document.createElement('div');b.className='mitem';b.dataset.sifa=m.sifa;b.dataset.side='right';b.textContent=m.desc;
+    b.addEventListener('click',matchClick);right.appendChild(b);
+  });
+}
+function matchClick(){
+  if(this.classList.contains('matched')) return;
+  if(!matchSel){
+    document.querySelectorAll('.mitem').forEach(m=>m.classList.remove('sel'));
+    this.classList.add('sel');matchSel=this;
+  } else {
+    if(this===matchSel){matchSel=null;this.classList.remove('sel');return;}
+    if(this.dataset.side===matchSel.dataset.side){matchSel.classList.remove('sel');this.classList.add('sel');matchSel=this;return;}
+    const a=matchSel,b=this;a.classList.remove('sel');
+    if(a.dataset.sifa===b.dataset.sifa){
+      a.classList.add('matched');b.classList.add('matched');matchScore++;
+      document.getElementById('match-score').textContent='تطابق: '+matchScore+' / 7';
+      if(matchScore===7){const fb=document.getElementById('match-fb');fb.style.cssText='background:#e8f5e9;color:#2D5A27;padding:.35rem .68rem;border-radius:6px;';fb.textContent='🏆 ممتاز! أتقنت جميع الصفات!';}
+    } else {
+      a.classList.add('wf');b.classList.add('wf');
+      setTimeout(()=>{a.classList.remove('wf');b.classList.remove('wf');},500);
+    }
+    matchSel=null;
+  }
+}
+</script>
+</body>
+</html>" title="دليل التجويد" loading="lazy"></iframe>
+    </div>
+  </section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="app-footer">
+  <div class="dua">رَبَّنَا تَقَبَّلْ مِنَّا ۖ إِنَّكَ أَنتَ السَّمِيعُ الْعَلِيمُ</div>
+  <p>اللهم اجعل هذا العمل خالصاً لوجهك الكريم، صدقةً جاريةً عن كل من ساهم في إعداده ونشره.</p>
+  <p class="credits">© نور الإيمان — برنامج موحَّد من 5 برامج إسلامية | تم الدمج بعناية لِيُبارَكَ فيه إن شاء الله.</p>
+</footer>
+
+<script>
+/* ================================================================
+   ADHKAR DATA (from program2.html - الأكثر شمولاً)
+   ================================================================ */
+const adhkarData = [
+            {
+                id: "morning",
+                title: "أذكار الصباح",
+                dhikrs: [
+                    { id: 1, text: "أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.", source: "آية الكرسي", benefit: "من قالها حين يصبح أجير من الجن حتى يمسى", count: 1 },
+                    { id: 2, text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم قُلْ هُوَ ٱللَّهُ أَحَدٌ، ٱللَّهُ ٱلصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ.", source: "سورة الإخلاص", benefit: "من قالها حين يصبح وحين يمسى كفته من كل شىء", count: 3 },
+                    { id: 3, text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ.", source: "سورة الفلق", benefit: "", count: 3 },
+                    { id: 4, text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ، مَلِكِ ٱلنَّاسِ، إِلَٰهِ ٱلنَّاسِ، مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ، ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ، مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ.", source: "سورة الناس", benefit: "", count: 3 },
+                    { id: 5, text: "أَصْـبَحْنا وَأَصْـبَحَ المُـلْكُ لله وَالحَمدُ لله، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُـلكُ ولهُ الحَمْـد، وهُوَ على كلّ شَيءٍ قدير، رَبِّ أسْـأَلُـكَ خَـيرَ ما في هـذا اليوم وَخَـيرَ ما بَعْـدَه، وَأَعـوذُ بِكَ مِنْ شَـرِّ ما في هذا اليوم وَشَرِّ ما بَعْـدَه، رَبِّ أَعـوذُبِكَ مِنَ الْكَسَـلِ وَسـوءِ الْكِـبَر، رَبِّ أَعـوذُ بِكَ مِنْ عَـذابٍ في النّـارِ وَعَـذابٍ في القَـبْر.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 6, text: "اللّهـمَّ أَنْتَ رَبِّـي لا إلهَ إلاّ أَنْتَ، خَلَقْتَنـي وَأَنا عَبْـدُك، وَأَنا عَلـى عَهْـدِكَ وَوَعْـدِكَ ما اسْتَـطَعْـت، أَعـوذُبِكَ مِنْ شَـرِّ ما صَنَـعْت، أَبـوءُ لَـكَ بِنِعْـمَتِـكَ عَلَـيَّ وَأَبـوءُ بِذَنْـبي فَاغْفـِرْ لي فَإِنَّـهُ لا يَغْـفِرُ الذُّنـوبَ إِلاّ أَنْتَ.", source: "سيد الاستغفار", benefit: "من قالها موقنا بها حين يصبح، فمات من يومه دخل الجنة", count: 1 },
+                    { id: 7, text: "رَضيـتُ بِاللهِ رَبَّـاً وَبِالإسْلامِ ديـناً وَبِمُحَـمَّدٍ صلى الله عليه وسلم نَبِيّـاً.", source: "", benefit: "من قالها 3 مرات كان حقا على الله أن يرضيه يوم القيامة", count: 3 },
+                    { id: 8, text: "اللّهُـمَّ إِنِّـي أَصْبَـحْتُ أُشْـهِدُك، وَأُشْـهِدُ حَمَلَـةَ عَـرْشِـك، وَمَلَائِكَتَكَ، وَجَمـيعَ خَلْـقِك، أَنَّـكَ أَنْـتَ اللهُ لا إلهَ إلاّ أَنْـتَ وَحْـدَكَ لا شَريكَ لَـك، وَأَنَّ ُ مُحَمّـداً عَبْـدُكَ وَرَسـولُـك.", source: "", benefit: "من قالها 4 مرات أعتقه الله من النار", count: 4 },
+                    { id: 9, text: "اللّهُـمَّ ما أَصْبَـَحَ بي مِـنْ نِعْـمَةٍ أَو بِأَحَـدٍ مِـنْ خَلْـقِك، فَمِـنْكَ وَحْـدَكَ لا شريكَ لَـك، فَلَـكَ الْحَمْـدُ وَلَـكَ الشُّكْـر.", source: "", benefit: "من قالها فقد أدى شكر يومه", count: 1 },
+                    { id: 10, text: "حَسْبِـيَ اللّهُ لا إلهَ إلاّ هُوَ عَلَـيهِ تَوَكَّـلتُ وَهُوَ رَبُّ العَرْشِ العَظـيم.", source: "", benefit: "من قالها 7 مرات كفاه الله ما أهمه من أمر الدنيا والآخرة", count: 7 },
+                    { id: 11, text: "بِسـمِ اللهِ الذي لا يَضُـرُّ مَعَ اسمِـهِ شَيءٌ في الأرْضِ وَلا في السّمـاءِ وَهـوَ السّمـيعُ العَلـيم.", source: "", benefit: "من قالها 3 مرات لم يضره من الله شيء", count: 3 },
+                    { id: 12, text: "اللّهُـمَّ بِكَ أَصْـبَحْنا وَبِكَ أَمْسَـينا، وَبِكَ نَحْـيا وَبِكَ نَمُـوتُ وَإِلَـيْكَ النُّـشُور.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 13, text: "أَصْبَـحْـنا عَلَى فِطْرَةِ الإسْلاَمِ، وَعَلَى كَلِمَةِ الإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إبْرَاهِيمَ حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ المُشْرِكِينَ.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 14, text: "سُبْحـانَ اللهِ وَبِحَمْـدِهِ: عَدَدَ خَلْـقِه، وَرِضـا نَفْسِـه، وَزِنَـةَ عَـرْشِـه، وَمِـدادَ كَلِمـاتِـه.", source: "3 مرات", benefit: "", count: 3 },
+                    { id: 15, text: "اللّهُـمَّ عافِـني في بَدَنـي، اللّهُـمَّ عافِـني في سَمْـعي، اللّهُـمَّ عافِـني في بَصَـري، لا إلهَ إلاّ أَنْـتَ. اللّهُـمَّ إِنّـي أَعـوذُ بِكَ مِنَ الْكُـفر، وَالفَـقْر، وَأَعـوذُ بِكَ مِنْ عَذابِ القَـبْر، لا إلهَ إلاّ أَنْـتَ.", source: "3 مرات", benefit: "", count: 3 },
+                    { id: 16, text: "اللّهُـمَّ إِنِّـي أسْـأَلُـكَ العَـفْوَ وَالعـافِـيةَ في الدُّنْـيا وَالآخِـرَة، اللّهُـمَّ إِنِّـي أسْـأَلُـكَ العَـفْوَ وَالعـافِـيةَ في ديني وَدُنْـيايَ وَأهْـلي وَمالـي، اللّهُـمَّ اسْتُـرْ عـوْراتي وَآمِـنْ رَوْعاتـي، اللّهُـمَّ احْفَظْـني مِن بَـينِ يَدَيَّ وَمِن خَلْفـي وَعَن يَمـيني وَعَن شِمـالي، وَمِن فَوْقـي، وَأَعـوذُ بِعَظَمَـتِكَ أَن أُغْـتالَ مِن تَحْتـي.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 17, text: "يَا حَيُّ يَا قيُّومُ بِرَحْمَتِكَ أسْتَغِيثُ أصْلِحْ لِي شَأنِي كُلَّهُ وَلاَ تَكِلْنِي إلَى نَفْسِي طَـرْفَةَ عَيْنٍ.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 18, text: "أَصْبَـحْـنا وَأَصْبَـحْ المُـلكُ للهِ رَبِّ العـالَمـين، اللّهُـمَّ إِنِّـي أسْـأَلُـكَ خَـيْرَ هذا اليوم، فَـتْحَهُ، وَنَصْـرَه، وَنـورَهُ وَبَـرَكَتَـهُ، وَهُـداهُ، وَأَعـوذُ بِـكَ مِـنْ شَـرِّ ما فـيهِ وَشَـرِّ ما بَعْـدَه.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 19, text: "اللّهُـمَّ عالِـمَ الغَـيْبِ وَالشّـهادَةِ فاطِـرَ السّماواتِ وَالأرْضِ رَبَّ كـلِّ شَـيءٍ وَمَليـكَه، أَشْهـدُ أَنْ لا إِلـهَ إِلاّ أَنْت، أَعـوذُ بِكَ مِن شَـرِّ نَفْسـي وَمِن شَـرِّ الشَّيْـطانِ وَشِرْكِهِ، وَأَنْ أَقْتَـرِفَ عَلـى نَفْسـي سوءاً أَوْ أَجُـرَّهُ إِلـى مُسْـلِم.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 20, text: "أَعـوذُ بِكَلِمـاتِ اللّهِ التّـامّـاتِ مِنْ شَـرِّ ما خَلَـق.", source: "3 مرات", benefit: "", count: 3 },
+                    { id: 21, text: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ على نَبِيِّنَا مُحمَّد.", source: "", benefit: "من صلى عليّ 10 مرات أدركته شفاعتي يوم القيامة", count: 10 },
+                    { id: 22, text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنْ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنْ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ، وَقَهْرِ الرِّجَالِ.", source: "3 مرات", benefit: "", count: 3 },
+                    { id: 23, text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 24, text: "أستغفر الله وأتوب إليه.", source: "100 مرة", benefit: "", count: 100 },
+                    { id: 25, text: "لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير.", source: "100 مرة", benefit: "", count: 100 },
+                    { id: 26, text: "سبحان الله وبحمده.", source: "100 مرة", benefit: "", count: 100 }
+                ]
+            },
+            {
+                id: "evening",
+                title: "أذكار المساء",
+                dhikrs: [
+                    { id: 1, text: "أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.", source: "آية الكرسي", benefit: "من قالها حين يمسي أجير من الجن حتى يصبح", count: 1 },
+                    { id: 2, text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم قُلْ هُوَ ٱللَّهُ أَحَدٌ، ٱللَّهُ ٱلصَّمَدُ، لَمْ يَلِدْ وَلَمْ يُولَدْ، وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ.", source: "سورة الإخلاص", benefit: "من قالها حين يصبح وحين يمسى كفته من كل شىء", count: 3 },
+                    { id: 3, text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ، مِن شَرِّ مَا خَلَقَ، وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ، وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ، وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ.", source: "سورة الفلق", benefit: "", count: 3 },
+                    { id: 4, text: "بِسْمِ اللهِ الرَّحْمنِ الرَّحِيم قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ، مَلِكِ ٱلنَّاسِ، إِلَٰهِ ٱلنَّاسِ، مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ، ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ، مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ.", source: "سورة الناس", benefit: "", count: 3 },
+                    { id: 5, text: "أَمْسَيْنا وَأَمْسَى المُـلْكُ لله وَالحَمدُ لله، لا إلهَ إلاّ اللّهُ وَحدَهُ لا شَريكَ لهُ، لهُ المُـلكُ ولهُ الحَمْـد، وهُوَ على كلّ شَيءٍ قدير، رَبِّ أسْـأَلُـكَ خَـيرَ ما في هـذه الليلة وَخَـيرَ ما بَعْـدَها، وَأَعـوذُ بِكَ مِنْ شَـرِّ ما في هذه الليلة وَشَرِّ ما بَعْـدَها، رَبِّ أَعـوذُبِكَ مِنَ الْكَسَـلِ وَسـوءِ الْكِـبَر، رَبِّ أَعـوذُ بِكَ مِنْ عَـذابٍ في النّـارِ وَعَـذابٍ في القَـبْر.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 6, text: "اللّهـمَّ أَنْتَ رَبِّـي لا إلهَ إلاّ أَنْتَ، خَلَقْتَنـي وَأَنا عَبْـدُك، وَأَنا عَلـى عَهْـدِكَ وَوَعْـدِكَ ما اسْتَـطَعْـت، أَعـوذُبِكَ مِنْ شَـرِّ ما صَنَـعْت، أَبـوءُ لَـكَ بِنِعْـمَتِـكَ عَلَـيَّ وَأَبـوءُ بِذَنْـبي فَاغْفـِرْ لي فَإِنَّـهُ لا يَغْـفِرُ الذُّنـوبَ إِلاّ أَنْتَ.", source: "سيد الاستغفار", benefit: "من قالها موقنا بها حين يمسي، فمات من ليلته دخل الجنة", count: 1 },
+                    { id: 7, text: "رَضيـتُ بِاللهِ رَبَّـاً وَبِالإسْلامِ ديـناً وَبِمُحَـمَّدٍ صلى الله عليه وسلم نَبِيّـاً.", source: "", benefit: "من قالها 3 مرات كان حقا على الله أن يرضيه يوم القيامة", count: 3 },
+                    { id: 8, text: "اللّهُـمَّ إِنِّـي أَمْسَيْتُ أُشْـهِدُك، وَأُشْـهِدُ حَمَلَـةَ عَـرْشِـك، وَمَلَائِكَتَكَ، وَجَمـيعَ خَلْـقِك، أَنَّـكَ أَنْـتَ اللهُ لا إلهَ إلاّ أَنْـتَ وَحْـدَكَ لا شَريكَ لَـك، وَأَنَّ ُ مُحَمّـداً عَبْـدُكَ وَرَسـولُـك.", source: "", benefit: "من قالها 4 مرات أعتقه الله من النار", count: 4 },
+                    { id: 9, text: "اللّهُـمَّ ما أَمْسَى بي مِـنْ نِعْـمَةٍ أَو بِأَحَـدٍ مِـنْ خَلْـقِك، فَمِـنْكَ وَحْـدَكَ لا شريكَ لَـك، فَلَـكَ الْحَمْـدُ وَلَـكَ الشُّكْـر.", source: "", benefit: "من قالها فقد أدى شكر ليلته", count: 1 },
+                    { id: 10, text: "حَسْبِـيَ اللّهُ لا إلهَ إلاّ هُوَ عَلَـيهِ تَوَكَّـلتُ وَهُوَ رَبُّ العَرْشِ العَظـيم.", source: "", benefit: "من قالها 7 مرات كفاه الله ما أهمه من أمر الدنيا والآخرة", count: 7 },
+                    { id: 11, text: "بِسـمِ اللهِ الذي لا يَضُـرُّ مَعَ اسمِـهِ شَيءٌ في الأرْضِ وَلا في السّمـاءِ وَهـوَ السّمـيعُ العَلـيم.", source: "", benefit: "من قالها 3 مرات لم يضره من الله شيء", count: 3 },
+                    { id: 12, text: "اللّهُـمَّ بِكَ أَمْسَيْنا وَبِكَ أَصْبَحْنا، وَبِكَ نَحْـيا وَبِكَ نَمُـوتُ وَإِلَـيْكَ المَصـير.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 13, text: "أَمْسَيْنا عَلَى فِطْرَةِ الإسْلاَمِ، وَعَلَى كَلِمَةِ الإِخْلاَصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إبْرَاهِيمَ حَنِيفاً مُسْلِماً وَمَا كَانَ مِنَ المُشْرِكِينَ.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 14, text: "سُبْحـانَ اللهِ وَبِحَمْـدِهِ: عَدَدَ خَلْـقِه، وَرِضـا نَفْسِـه، وَزِنَـةَ عَـرْشِـه، وَمِـدادَ كَلِمـاتِـه.", source: "3 مرات", benefit: "", count: 3 },
+                    { id: 15, text: "اللّهُـمَّ عافِـني في بَدَنـي، اللّهُـمَّ عافِـني في سَمْـعي، اللّهُـمَّ عافِـني في بَصَـري، لا إلهَ إلاّ أَنْـتَ. اللّهُـمَّ إِنّـي أَعـوذُ بِكَ مِنَ الْكُـفر، وَالفَـقْر، وَأَعـوذُ بِكَ مِنْ عَذابِ القَـبْر، لا إلهَ إلاّ أَنْـتَ.", source: "3 مرات", benefit: "", count: 3 },
+                    { id: 16, text: "اللّهُـمَّ إِنِّـي أسْـأَلُـكَ العَـفْوَ وَالعـافِـيةَ في الدُّنْـيا وَالآخِـرَة، اللّهُـمَّ إِنِّـي أسْـأَلُـكَ العَـفْوَ وَالعـافِـيةَ في ديني وَدُنْـيايَ وَأهْـلي وَمالـي، اللّهُـمَّ اسْتُـرْ عـوْراتي وَآمِـنْ رَوْعاتـي، اللّهُـمَّ احْفَظْـني مِن بَـينِ يَدَيَّ وَمِن خَلْفـي وَعَن يَمـيني وَعَن شِمـالي، وَمِن فَوْقـي، وَأَعـوذُ بِعَظَمَـتِكَ أَن أُغْـتالَ مِن تَحْتـي.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 17, text: "يَا حَيُّ يَا قيُّومُ بِرَحْمَتِكَ أسْتَغِيثُ أصْلِحْ لِي شَأنِي كُلَّهُ وَلاَ تَكِلْنِي إلَى نَفْسِي طَـرْفَةَ عَيْنٍ.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 18, text: "أَمْسَيْنا وَأَمْسَى المُـلكُ للهِ رَبِّ العـالَمـين، اللّهُـمَّ إِنِّـي أسْـأَلُـكَ خَـيْرَ هذه الليلة، فَـتْحَها، وَنَصْـرَها، وَنـورَها وَبَـرَكَتَـها، وَهُـداها، وَأَعـوذُ بِـكَ مِـنْ شَـرِّ ما فـيها وَشَـرِّ ما بَعْـدَها.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 19, text: "اللّهُـمَّ عالِـمَ الغَـيْبِ وَالشّـهادَةِ فاطِـرَ السّماواتِ وَالأرْضِ رَبَّ كـلِّ شَـيءٍ وَمَليـكَه، أَشْهـدُ أَنْ لا إِلـهَ إِلاّ أَنْت، أَعـوذُ بِكَ مِن شَـرِّ نَفْسـي وَمِن شَـرِّ الشَّيْـطانِ وَشِرْكِهِ، وَأَنْ أَقْتَـرِفَ عَلـى نَفْسـي سوءاً أَوْ أَجُـرَّهُ إِلـى مُسْـلِم.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 20, text: "أَعـوذُ بِكَلِمـاتِ اللّهِ التّـامّـاتِ مِنْ شَـرِّ ما خَلَـق.", source: "3 مرات", benefit: "", count: 3 },
+                    { id: 21, text: "اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ على نَبِيِّنَا مُحمَّد.", source: "", benefit: "من صلى عليّ 10 مرات أدركته شفاعتي يوم القيامة", count: 10 },
+                    { id: 22, text: "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ الْهَمِّ وَالْحَزَنِ، وَأَعُوذُ بِكَ مِنْ الْعَجْزِ وَالْكَسَلِ، وَأَعُوذُ بِكَ مِنْ الْجُبْنِ وَالْبُخْلِ، وَأَعُوذُ بِكَ مِنْ غَلَبَةِ الدَّيْنِ، وَقَهْرِ الرِّجَالِ.", source: "3 مرات", benefit: "", count: 3 },
+                    { id: 23, text: "اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 24, text: "أستغفر الله وأتوب إليه.", source: "100 مرة", benefit: "", count: 100 },
+                    { id: 25, text: "لا إله إلا الله وحده لا شريك له له الملك وله الحمد وهو على كل شيء قدير.", source: "100 مرة", benefit: "", count: 100 },
+                    { id: 26, text: "سبحان الله وبحمده.", source: "100 مرة", benefit: "", count: 100 }
+                ]
+            },
+            {
+                id: "sleep",
+                title: "أذكار النوم",
+                dhikrs: [
+                    { id: 1, text: "بِاسْمِكَ رَبِّـي وَضَعْـتُ جَنْـبي، وَبِكَ أَرْفَعُـه، فَإِن أَمْسَـكْتَ نَفْسـي فارْحَـمْها، وَإِنْ أَرْسَلْتَـها فاحْفَظْـها بِمـا تَحْفَـظُ بِه عِبـادَكَ الصّـالِحـين.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 2, text: "اللّهُـمَّ إِنَّـكَ خَلَـقْتَ نَفْسـي وَأَنْـتَ تَوَفّـاها، لَكَ ممَـاتُـها وَمَحْـياها، إِنْ أَحْيَيْـتَها فاحْفَظْـها، وَإِنْ أَمَتَّـها فَاغْفِـرْ لَـها. اللّهُـمَّ إِنَّـي أَسْـأَلُـكَ العـافِـيَة.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 3, text: "اللّهُـمَّ قِنـي عَذابَـكَ يَـوْمَ تَبْـعَثُ عِبـادَك.", source: "3 مرات", benefit: "", count: 3 },
+                    { id: 4, text: "بِاسْـمِكَ اللّهُـمَّ أَمـوتُ وَأَحْـيا.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 5, text: "الـحَمْدُ للهِ الَّذي أَطْـعَمَنا وَسَقـانا، وَكَفـانا، وَآوانا، فَكَـمْ مِمَّـنْ لا كـافِيَ لَـهُ وَلا مُـؤْوي.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 6, text: "اللّهُـمَّ عالِـمَ الغَـيْبِ وَالشّـهادَةِ فاطِـرَ السّماواتِ وَالأرْضِ رَبَّ كـلِّ شَـيءٍ وَمَليـكَه، أَشْهـدُ أَنْ لا إِلـهَ إِلاّ أَنْت، أَعـوذُ بِكَ مِن شَـرِّ نَفْسـي وَمِن شَـرِّ الشَّيْـطانِ وَشِرْكِهِ، وَأَنْ أَقْتَـرِفَ عَلـى نَفْسـي سوءاً أَوْ أَجُـرَّهُ إِلـى مُسْـلِم.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 7, text: "اللَّهُمَّ أَسْلَمْتُ نَفْسِي إِلَيْكَ، وَفَوَّضْتُ أَمْرِي إِلَيْكَ، وَوَجَّهْتُ وَجْهِي إِلَيْكَ، وَأَلْجَأْتُ ظَهْرِي إِلَيْكَ، رَغْبَةً وَرَهْبَةً إِلَيْكَ، لَا مَلْجَأَ وَلَا مَنْجَا مِنْكَ إِلَّا إِلَيْكَ، آمَنْتُ بِكِتَابِكَ الَّذِي أَنْزَلْتَ، وَبِنَبِيِّكَ الَّذِي أَرْسَلْتَ.", source: "مرة واحدة", benefit: "", count: 1 },
+                    { id: 8, text: "يجمع كفيه ثم ينفث فيهما والقراءة فيهما: قُلْ هُوَ ٱللَّهُ أَحَدٌ، وَقُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ، وَقُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ، ثم يمسح بهما ما استطاع من جسده يبدأ بهما على رأسه ووجهه وما أقبل من جسده.", source: "3 مرات", benefit: "", count: 3 },
+                    { id: 9, text: "آمَنَ الرَّسُولُ بِمَا أُنزِلَ إِلَيْهِ مِن رَّبِّهِ وَالْمُؤْمِنُونَ ۚ كُلٌّ آمَنَ بِاللَّهِ وَمَلَائِكَتِهِ وَكُتُبِهِ وَرُسُلِهِ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِ ۚ وَقَالُوا سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ الْمَصِيرُ. لَا يُكَلِّفُ اللَّهُ نَفْسًا إِلَّا وُسْعَهَا ۚ لَهَا مَا كَسَبَتْ وَعَلَيْهَا مَا اكْتَسَبَتْ ۗ رَبَّنَا لَا تُؤَاخِذْنَا إِن نَّسِينَا أَوْ أَخْطَأْنَا ۚ رَبَّنَا وَلَا تَحْمِلْ عَلَيْنَا إِصْرًا كَمَا حَمَلْتَهُ عَلَى الَّذِينَ مِن قَبْلِنَا ۚ رَبَّنَا وَلَا تُحَمِّلْنَا مَا لَا طَاقَةَ لَنَا بِهِ ۖ وَاعْفُ عَنَّا وَاغْفِرْ لَنَا وَارْحَمْنَا ۚ أَنتَ مَوْلَانَا فَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ.", source: "من قرأهما في ليلة كفتاه", benefit: "سورة البقرة (285-286)", count: 1 },
+                    { id: 10, text: "أَعُوذُ بِاللهِ مِنْ الشَّيْطَانِ الرَّجِيمِ اللّهُ لاَ إِلَـهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ.", source: "آية الكرسي", benefit: "أجير من الجن حتى يصبح", count: 1 }
+                ]
+            },
+            {
+                id: "baqi",
+                title: "الباقيات الصالحات",
+                dhikrs: [
+                    { id: 1, text: "سُبْحَانَ اللَّهِ", source: "التسبيح", benefit: "", count: -1 },
+                    { id: 2, text: "الْحَمْدُ لِلَّهِ", source: "التحميد", benefit: "", count: -1 },
+                    { id: 3, text: "اللَّهُ أَكْبَرُ", source: "التكبير", benefit: "", count: -1 },
+                    { id: 4, text: "لَا إِلَهَ إِلَّا اللَّهُ", source: "التهليل", benefit: "", count: -1 },
+                    { id: 5, text: "لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ", source: "الحوقلة", benefit: "", count: -1 }
+                ]
+            }
+        ];
+
+/* ================================================================
+   STATE
+   ================================================================ */
+let currentCategory = 'morning';
+let adhkarCounters = JSON.parse(localStorage.getItem('adhkar_counters_v2') || '{}');
+
+/* ================================================================
+   PAGE NAVIGATION
+   ================================================================ */
+function goTo(pageId){
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  const page = document.getElementById('page-' + pageId);
+  const btn  = document.querySelector('.nav-btn[data-page="' + pageId + '"]');
+  if(page) page.classList.add('active');
+  if(btn) btn.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+
+  // Lazy-load iframes on first visit (use srcdoc so embedded apps get localStorage)
+  if(pageId === 'quran'){
+    const f = document.getElementById('quran-frame');
+    if(f && !f.srcdoc) f.srcdoc = f.dataset.srcdoc;
+  }
+  if(pageId === 'tajweed'){
+    const f = document.getElementById('tajweed-frame');
+    if(f && !f.srcdoc) f.srcdoc = f.dataset.srcdoc;
+  }
+}
+
+document.querySelectorAll('.nav-btn').forEach(b => {
+  b.addEventListener('click', () => goTo(b.dataset.page));
+});
+
+/* ================================================================
+   ADHKAR — render
+   ================================================================ */
+function sanitize(s){
+  const d = document.createElement('div');
+  d.textContent = s == null ? '' : String(s);
+  return d.innerHTML;
+}
+
+function renderAdhkarTabs(){
+  const tabs = document.getElementById('adhkar-tabs');
+  tabs.innerHTML = '';
+  adhkarData.forEach(cat => {
+    const b = document.createElement('button');
+    b.className = 'adhkar-tab' + (cat.id === currentCategory ? ' active' : '');
+    b.textContent = cat.title;
+    b.onclick = () => { currentCategory = cat.id; renderAdhkarTabs(); renderAdhkar(); };
+    tabs.appendChild(b);
+  });
+}
+
+function renderAdhkar(){
+  const cat = adhkarData.find(c => c.id === currentCategory);
+  const grid = document.getElementById('adhkar-grid');
+  grid.innerHTML = '';
+  if(!cat) return;
+
+  cat.dhikrs.forEach(d => {
+    const key = cat.id + '-' + d.id;
+    const cur = adhkarCounters[key] || 0;
+    const done = d.count > 0 && cur >= d.count;
+
+    const card = document.createElement('div');
+    card.className = 'dhikr-card' + (done ? ' completed' : '');
+    card.onclick = () => incrementAdhkar(key, d.count);
+
+    let html = '<div class="dhikr-text">' + sanitize(d.text) + '</div>';
+    if(d.source || d.benefit){
+      html += '<div class="dhikr-meta">';
+      if(d.source)  html += '<div class="dhikr-source">' + sanitize(d.source) + '</div>';
+      if(d.benefit) html += '<div class="dhikr-benefit">✨ ' + sanitize(d.benefit) + '</div>';
+      html += '</div>';
+    }
+    if(d.count !== 0){
+      // Use LTR isolation around the fraction so visual order stays "current / target" in RTL context
+      const txt = d.count === -1 ? String(cur) : ('\u2068' + cur + ' / ' + d.count + '\u2069');
+      html += '<div class="counter-badge' + (done ? ' done' : '') + '">' + txt + '</div>';
+    }
+    card.innerHTML = html;
+    grid.appendChild(card);
+  });
+}
+
+function incrementAdhkar(key, max){
+  const cur = adhkarCounters[key] || 0;
+  if(max === -1){
+    adhkarCounters[key] = cur + 1;
+  } else if(typeof max === 'number' && max > 0 && cur < max){
+    adhkarCounters[key] = cur + 1;
+  } else {
+    return;
+  }
+  saveAdhkar();
+  renderAdhkar();
+}
+
+function resetAdhkarCounters(){
+  if(!confirm('هل أنت متأكد من إعادة ضبط جميع عدّادات الأذكار؟')) return;
+  adhkarCounters = {};
+  saveAdhkar();
+  renderAdhkar();
+}
+
+function saveAdhkar(){
+  try { localStorage.setItem('adhkar_counters_v2', JSON.stringify(adhkarCounters)); } catch(e){}
+}
+
+/* ================================================================
+   TASBEEH 100x
+   ================================================================ */
+const tasbeehList = [
+  { id:'tahleel',  text:'لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير', target:100, label:'التهليل' },
+  { id:'tasbeeh',  text:'سُبْحَانَ اللَّهِ وَبِحَمْدِهِ', target:100, label:'التسبيح' },
+  { id:'istighfar',text:'أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ', target:100, label:'الاستغفار' },
+  { id:'salat',    text:'اللَّهُمَّ صَلِّ وَسَلِّمْ وَبَارِكْ عَلَى نَبِيِّنَا مُحَمَّد', target:100, label:'الصلاة على النبي ﷺ' },
+  { id:'hawqala',  text:'لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ', target:100, label:'الحوقلة' },
+  { id:'tahmeed',  text:'الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ', target:100, label:'التحميد' }
+];
+let currentTasbeeh = tasbeehList[0].id;
+let tasbeehCounters = JSON.parse(localStorage.getItem('tasbeeh_counters_v1') || '{}');
+
+function renderTasbeehSelector(){
+  const sel = document.getElementById('tasbeeh-selector');
+  sel.innerHTML = '';
+  tasbeehList.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'tasbeeh-opt' + (t.id === currentTasbeeh ? ' active' : '');
+    b.textContent = t.label;
+    b.onclick = () => { currentTasbeeh = t.id; renderTasbeehSelector(); updateTasbeehDisplay(); };
+    sel.appendChild(b);
+  });
+}
+
+function getCurrentTasbeeh(){ return tasbeehList.find(t => t.id === currentTasbeeh); }
+
+function updateTasbeehDisplay(){
+  const t = getCurrentTasbeeh();
+  const c = tasbeehCounters[t.id] || 0;
+  document.getElementById('tasbeeh-text').textContent  = t.text;
+  document.getElementById('tasbeeh-count').textContent = c;
+  document.getElementById('tasbeeh-target').textContent = t.target;
+  const pct = Math.min(100, (c / t.target) * 100);
+  document.getElementById('tasbeeh-bar').style.width = pct + '%';
+  const btn = document.getElementById('btn-tasbeeh');
+  if(c >= t.target){
+    btn.textContent = '✅ اكتمل! بارك الله فيك';
+    btn.disabled = true;
+  } else {
+    btn.textContent = 'سَبِّحْ ✨';
+    btn.disabled = false;
+  }
+}
+
+function incrementTasbeeh(){
+  const t = getCurrentTasbeeh();
+  const c = tasbeehCounters[t.id] || 0;
+  if(c < t.target){
+    tasbeehCounters[t.id] = c + 1;
+    try { localStorage.setItem('tasbeeh_counters_v1', JSON.stringify(tasbeehCounters)); } catch(e){}
+    updateTasbeehDisplay();
+    // vibrate on supported devices
+    if(navigator.vibrate) try{ navigator.vibrate(20); }catch(e){}
+    // celebration on completion
+    if(tasbeehCounters[t.id] >= t.target){
+      setTimeout(() => alert('بارك الله فيك! لقد أكملت ' + t.target + ' مرة من: ' + t.label), 100);
+    }
+  }
+}
+
+function resetTasbeehCurrent(){
+  const t = getCurrentTasbeeh();
+  if(!confirm('إعادة ضبط عدّاد: ' + t.label + '؟')) return;
+  tasbeehCounters[t.id] = 0;
+  try { localStorage.setItem('tasbeeh_counters_v1', JSON.stringify(tasbeehCounters)); } catch(e){}
+  updateTasbeehDisplay();
+}
+
+function resetTasbeehAll(){
+  if(!confirm('إعادة ضبط جميع عدّادات التسبيح المئوي؟')) return;
+  tasbeehCounters = {};
+  try { localStorage.setItem('tasbeeh_counters_v1', JSON.stringify(tasbeehCounters)); } catch(e){}
+  updateTasbeehDisplay();
+}
+
+/* ================================================================
+   INIT
+   ================================================================ */
+renderAdhkarTabs();
+renderAdhkar();
+renderTasbeehSelector();
+updateTasbeehDisplay();
+
+// Keyboard shortcut: Space to count tasbeeh when on tasbeeh page
+document.addEventListener('keydown', (e) => {
+  if(e.code === 'Space' && document.getElementById('page-tasbeeh').classList.contains('active')){
+    e.preventDefault();
+    incrementTasbeeh();
+  }
+});
+
+// Service worker registration (silently fail — works as PWA when hosted)
+if('serviceWorker' in navigator){
+  // we don't register here because we don't ship a sw.js; just a placeholder for future
+}
+
+console.log('%c نور الإيمان ', 'background:#2D5A27;color:#E8C76A;font-size:14px;padding:6px 12px;border-radius:4px;');
+console.log('%c اللهم اجعله صدقة جارية', 'color:#8B6914;font-size:11px;');
+</script>
+
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v833ccba57c9e4d2798f2e76cebdd09a11778172276447" integrity="sha512-57MDmcccJXYtNnH+ZiBwzC4jb2rvgVCEokYN+L/nLlmO8rfYT/gIpW2A569iJ/3b+0UEasghjuZH/ma3wIs/EQ==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
